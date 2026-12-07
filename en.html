@@ -78,7 +78,7 @@ button:focus-visible,label:focus-within,.pic:focus-visible{outline:3px solid var
 #peek{position:fixed;left:16px;bottom:16px;width:clamp(150px,22vw,290px);padding:8px;background:var(--card);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18),0 0 0 1px var(--line);z-index:4;opacity:0;transform:translateY(12px) scale(.97);pointer-events:none;transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1)}
 #peek.on{opacity:1;transform:none}
 #peek canvas{display:block;width:100%;height:auto;border-radius:8px}
-#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:6;white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}
+#toast{z-index:30!important;position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:6;white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 <div id="peek" aria-hidden="true"><canvas id="pkc"></canvas></div>
@@ -178,6 +178,7 @@ button:focus-visible,label:focus-within,.pic:focus-visible{outline:3px solid var
 #rbar .sp{flex:1}#rbAv{display:flex;flex-wrap:wrap;gap:6px}#rbAv .chip{background:var(--card)}#rbar .vsep{height:18px}
 #rbCode{font-size:15px;letter-spacing:.08em;font-variant-numeric:tabular-nums}#rbCount{font-size:13px;color:var(--mut)}
 #rbar .mini{background:var(--card)}
+.mini.ok,.btn.ok{background:var(--accg)!important;color:#fff}
 #menu.guest .pic:not(.up){cursor:default}#menu.guest .pic:hover .fr{transform:none}.subl .lnk{min-height:34px;font-size:13px}
 #contW{display:flex;align-items:center;gap:12px;margin:0 0 18px}
 #cont{display:flex;gap:10px;overflow-x:auto;padding:8px 8px 4px 2px;margin-top:-6px;scroll-snap-type:x proximity}
@@ -270,7 +271,8 @@ button:focus-visible,label:focus-within,.pic:focus-visible{outline:3px solid var
 .or{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px;margin:20px 0 12px}
 .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 .mrow{display:flex;gap:8px;margin-top:12px}
-.who{display:flex;gap:8px;align-items:center}.who .in{flex:1}
+.who{display:flex;gap:8px;align-items:center}
+.sws{display:flex;gap:8px;margin:10px 0 2px 2px;flex-wrap:wrap}.sws button{width:28px;height:28px;border-radius:50%;border:0;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);transition:transform .15s}.sws button:hover{transform:scale(1.12)}.sws button[aria-pressed=true]{box-shadow:0 0 0 2px var(--card),0 0 0 4px var(--c)}.who .in{flex:1}
 .av{width:48px;height:48px;border-radius:50%;border:0;font-size:24px;line-height:1;cursor:pointer;flex:none;display:grid;place-items:center;transition:transform .2s cubic-bezier(.2,.9,.3,1.4)}
 .av:hover{transform:scale(1.08) rotate(-6deg)}
 .dice{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;flex:none}
@@ -352,6 +354,7 @@ button:focus-visible,label:focus-within,.pic:focus-visible{outline:3px solid var
   <button class="x" id="mpX" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <h2 id="mpH">함께 맞추기</h2><p class="sub" id="mpSub"></p>
   <label class="fl" for="mpName" id="mpNameL">내 이름</label><div class="who"><button type="button" class="av" id="mpAv" aria-label="avatar"></button><input id="mpName" class="in" maxlength="16" autocomplete="nickname"><button type="button" class="dice" id="mpDice"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.3"/><circle cx="15" cy="15" r="1.3"/><circle cx="15" cy="9" r="1.3"/><circle cx="9" cy="15" r="1.3"/></svg></button></div>
+  <div class="sws" id="mpCols" role="group" aria-label="color"></div>
   <button class="btn pri wide" id="mpCreate">새 방 만들기</button>
   <div class="or" id="mpOrW"><span id="mpOr">또는 코드로 들어가기</span></div>
   <div class="mrow" id="mpJoinW"><input id="mpCode" class="in code" maxlength="4" placeholder="ABCD" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="code"><button class="btn sec" id="mpJoin">들어가기</button></div>
@@ -360,6 +363,7 @@ button:focus-visible,label:focus-within,.pic:focus-visible{outline:3px solid var
 <div id="rpop" role="dialog" aria-labelledby="rpT"><div class="rh"><b id="rpT">같이 하는 중</b><button class="x" id="rpX" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="rcode" id="rpCode"></div><p class="rcap" id="rpCap"></p><button class="btn pri wide" id="chCopy">초대 문구 복사</button>
   <div id="chPeople"></div><button class="lnk danger" id="chLeave">방 나가기</button></div>
+<div id="cfm" class="modal" role="alertdialog" aria-modal="true" aria-labelledby="cfT"><div class="dc" style="width:min(360px,100%)"><h2 id="cfT" style="font-size:26px"></h2><p class="sub" id="cfS" style="margin-bottom:22px"></p><div class="row"><button class="btn sec" id="cfNo"></button><button class="btn pri" id="cfYes" style="background:#d64545;box-shadow:none"></button></div></div></div>
 <div id="rmUI" hidden>
   <button class="fab vfab" id="vcFab" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/><path class="off" d="M4 4l16 16"/></svg></button>
   <button class="fab" id="chatFab" aria-label="채팅" aria-expanded="false"><span id="fabAv"></span><svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 01-10.9 6.7L4.5 19.5l1.3-4.2A7.5 7.5 0 1120 11.5z"/></svg><i id="chatDot" hidden></i></button>
@@ -397,7 +401,7 @@ const D={ko:{title:'조각 직소 퍼즐',menu:'그림 고르기',peek:'원본',
  mpFine:'초대 링크를 받은 사람은 누구나 바로 들어올 수 있어요. 음성 채팅은 켠 사람끼리만 연결돼요.',close:'닫기',connecting:'연결을 확인하는 중이에요…',
  noRoomCap:'연결 도구를 불러오지 못했어요. 새로고침해 주세요.',badCode:'코드 네 글자를 확인해 주세요',roomFail:'방에 들어가지 못했어요. 잠시 뒤 다시 해 주세요',roomLost:'방장이 나가서 방이 닫혔어요',vcOn:'음성 켜기',vcOff:'음성 끄기',micDenied:'마이크를 쓸 수 없어요. 브라우저에서 마이크를 허용해 주세요',vcJoined:'음성 채팅을 켰어요',notFound:'방을 찾지 못했어요. 코드를 다시 확인해 주세요',waitHost:'방장의 퍼즐을 불러오는 중이에요…',hostOnly:'방장만 할 수 있어요',noCustomRoom:'함께 하기에서는 내 사진을 쓸 수 없어요. 다른 그림을 골라 주세요',
  roomMade:'{code} 방을 만들었어요. 친구에게 코드를 알려 주세요',roomJoined:'{code} 방에 들어왔어요',joinMsg:'{nm} 님이 들어왔어요',leftMsg:'{nm} 님이 나갔어요',nowHost:'이제 내가 방장이에요',joinedPuzzle:'방장의 퍼즐을 열었어요',newPuzzleHost:'새 퍼즐을 열었어요',guest:'손님',
- chat:'채팅',copyCode:'코드 복사',leave:'나가기',chatPh:'메시지 보내기',send:'보내기',copied:'초대 링크를 복사했어요',codeIs:'방 코드: {code}',inviteText:'조각 퍼즐 같이 맞추자! 방 코드: {code}',people:'{n}명 접속 중',host:'방장',you:'나',roomLeft:'방에서 나왔어요',roomL:'방 {code}',players:'함께한 사람',ms_first:'첫 조각!',ms_firstS:'좋은 시작이에요',ms_edge:'테두리 완성!',ms_edgeS:'이제 안쪽을 채워 볼까요',ms_t1:'3분의 1 완성',ms_t1S:'{n}조각 남았어요',ms_half:'절반 왔어요',ms_halfS:'{n}조각 남았어요',ms_t2:'3분의 2 완성',ms_t2S:'끝이 보여요',ms_last10:'마지막 {n}조각',ms_last10S:'끝이 보이기 시작해요',ms_last5:'마지막 {n}조각',ms_last5S:'거의 다 왔어요',ms_last3:'이제 {n}조각',ms_last3S:'조금만 더!',ms_last1:'마지막 한 조각',ms_last1S:'이 조각이면 완성이에요',combo:'콤보 ×{n}',bestCombo:'최고 콤보',mic:'말해서 보내기',micOn:'듣는 중이에요. 다시 누르면 멈춰요',contrib:'{nm} {n}',invite:'친구 초대',joinLink:'초대 코드로 참여',mpHC:'친구 초대',mpSubC:'지금 퍼즐로 방을 만들어요. 코드를 친구에게 알려 주면 같이 맞출 수 있어요.',mpHJ:'코드로 참여하기',mpSubJ:'친구에게 받은 코드 네 글자를 입력해 주세요.',rpT:'같이 하는 중',rpCap:'친구에게 이 코드를 알려 주세요',copyInvite:'초대 링크 복사',leaveRoom:'방 나가기',chatT:'채팅',cont:'하던 퍼즐',hostChoosing:'방장이 고르는 중',roomNoteG2:'방장이 고르는 그림이 여기 표시돼요',hostPicksT:'그림은 방장이 골라요',tMine:'내 사진',delQ:'지울까요?',del:'사진 지우기',delDone:'사진을 지웠어요',lbT:'대기실',lbCodeL:'방 코드',lbStart:'다 모였어요, 시작',lbWaitH:'{n}명이 모였어요. 친구가 들어오면 여기에 나타나요',lbWaitG:'방장이 시작하면 바로 열려요',lbChange:'그림 바꾸기',withF:'친구와 함께',mpSubB:'방을 만들면 코드가 생겨요. 같은 방에서 퍼즐을 여러 개 이어서 함께 할 수 있어요.',mpHL:'친구와 함께',mpSubL:'대기실을 열고 코드를 친구에게 알려 주세요. 다 모이면 같이 시작해요.',openLobby:'대기실 열기',toLobby:'이 그림으로 대기실 가기',rmCont:'목록에서 빼기',rmDone:'하던 퍼즐 목록에서 뺐어요',dice:'무작위로 바꾸기',avT:'눌러서 동물 바꾸기',startRoom:'모두와 시작하기',hostPicks:'함께 하던 퍼즐로',roomNoteH:'고른 그림이 방 모두에게 열려요',roomNoteG:'그림은 방장이 골라요',hintL:'자리 힌트',hintS:'조각을 가까이 가져가면 맞는 자리를 알려 줘요 (H)',hintOn:'자리 힌트를 켰어요',hintOff:'자리 힌트를 껐어요',factL:'알고 계셨나요',continueN:'이어서 하기 · {l}/{n}',restart:'처음부터 다시'},
+ chat:'채팅',copyCode:'코드 복사',leave:'나가기',chatPh:'메시지 보내기',send:'보내기',copied:'초대 링크를 복사했어요. 친구에게 붙여 넣어 보내 주세요',copiedShort:'복사됐어요',codeIs:'방 코드: {code}',inviteText:'조각 퍼즐 같이 맞추자! 방 코드: {code}',people:'{n}명 접속 중',host:'방장',you:'나',roomLeft:'방에서 나왔어요',roomL:'방 {code}',players:'함께한 사람',ms_first:'첫 조각!',ms_firstS:'좋은 시작이에요',ms_edge:'테두리 완성!',ms_edgeS:'이제 안쪽을 채워 볼까요',ms_t1:'3분의 1 완성',ms_t1S:'{n}조각 남았어요',ms_half:'절반 왔어요',ms_halfS:'{n}조각 남았어요',ms_t2:'3분의 2 완성',ms_t2S:'끝이 보여요',ms_last10:'마지막 {n}조각',ms_last10S:'끝이 보이기 시작해요',ms_last5:'마지막 {n}조각',ms_last5S:'거의 다 왔어요',ms_last3:'이제 {n}조각',ms_last3S:'조금만 더!',ms_last1:'마지막 한 조각',ms_last1S:'이 조각이면 완성이에요',combo:'콤보 ×{n}',bestCombo:'최고 콤보',mic:'말해서 보내기',micOn:'듣는 중이에요. 다시 누르면 멈춰요',contrib:'{nm} {n}',invite:'친구 초대',joinLink:'초대 코드로 참여',mpHC:'친구 초대',mpSubC:'지금 퍼즐로 방을 만들어요. 코드를 친구에게 알려 주면 같이 맞출 수 있어요.',mpHJ:'코드로 참여하기',mpSubJ:'친구에게 받은 코드 네 글자를 입력해 주세요.',rpT:'같이 하는 중',rpCap:'친구에게 이 코드를 알려 주세요',copyInvite:'초대 링크 복사',leaveRoom:'방 나가기',chatT:'채팅',cont:'하던 퍼즐',lvT:'방에서 나갈까요?',lvS:'지금 맞추던 퍼즐은 하던 퍼즐에 남아서 혼자 이어서 할 수 있어요.',lvSH:'방장이 나가면 방이 닫혀요. 지금 맞추던 퍼즐은 모두의 하던 퍼즐에 남아요.',lvYes:'나가기',cancel:'취소',hostChoosing:'방장이 고르는 중',roomNoteG2:'방장이 고르는 그림이 여기 표시돼요',hostPicksT:'그림은 방장이 골라요',tMine:'내 사진',delQ:'지울까요?',del:'사진 지우기',delDone:'사진을 지웠어요',lbT:'대기실',lbCodeL:'방 코드',lbStart:'다 모였어요, 시작',lbWaitH:'{n}명이 모였어요. 친구가 들어오면 여기에 나타나요',lbWaitG:'방장이 시작하면 바로 열려요',lbChange:'그림 바꾸기',withF:'친구와 함께',mpSubB:'방을 만들면 코드가 생겨요. 같은 방에서 퍼즐을 여러 개 이어서 함께 할 수 있어요.',mpHL:'친구와 함께',mpSubL:'대기실을 열고 코드를 친구에게 알려 주세요. 다 모이면 같이 시작해요.',openLobby:'대기실 열기',toLobby:'이 그림으로 대기실 가기',rmCont:'목록에서 빼기',rmDone:'하던 퍼즐 목록에서 뺐어요',dice:'무작위로 바꾸기',avT:'눌러서 동물 바꾸기',startRoom:'모두와 시작하기',hostPicks:'함께 하던 퍼즐로',roomNoteH:'고른 그림이 방 모두에게 열려요',roomNoteG:'그림은 방장이 골라요',hintL:'자리 힌트',hintS:'조각을 가까이 가져가면 맞는 자리를 알려 줘요 (H)',hintOn:'자리 힌트를 켰어요',hintOff:'자리 힌트를 껐어요',factL:'알고 계셨나요',continueN:'이어서 하기 · {l}/{n}',restart:'처음부터 다시'},
 en:{title:'Jogak Jigsaw',menu:'Pictures',peek:'Original',peekT:'Show original (P)',ghost:'Guide',ghostT:'Guide image strength (G toggles)',gTitle:'Guide image strength',tidy:'Tidy',tidyT:'Gather edge pieces near the board (T)',fit:'Fit to screen',fitT:'Fit to screen (F)',mus:'Music',musT:'Music (M)',snd:'Sound effects',sndT:'Sound effects (S)',together:'Together',table:'Puzzle table',
  gOff:'Off',gLow:'Faint',gMid:'Medium',gHigh:'Strong',gOffV:'Off',brand:'Jogak',sub:'Pick a picture and a piece count, and the pieces land on your table. Bring matching pieces close and they click together.',tArt:'Masterpieces',tPhoto:'Space & Earth',tIllu:'Illustrations',kinds:'Picture type',count:'Piece count',
  s24:'Quick',s48:'Steady',s96:'Leisurely',s150:'Deep',s216:'Challenge',resume:'Continue',start:'Start',loading:'Loading picture…',together2:'Play together',menuA:'New puzzle',
@@ -409,7 +413,7 @@ en:{title:'Jogak Jigsaw',menu:'Pictures',peek:'Original',peekT:'Show original (P
  mpFine:'Anyone with the invite link can join right away. Voice chat connects only people who turn it on.',close:'Close',connecting:'Checking the connection…',
  noRoomCap:'Couldn’t load the connection tool. Please refresh.',badCode:'Please check the four-letter code',roomFail:'Couldn’t join the room. Please try again shortly',roomLost:'The host left, so the room closed',vcOn:'Voice on',vcOff:'Voice off',micDenied:'Microphone blocked. Please allow it in your browser',vcJoined:'Voice chat is on',notFound:'Couldn’t find that room. Please check the code',waitHost:'Loading the host’s puzzle…',hostOnly:'Only the host can do that',noCustomRoom:'Your own photo can’t be used in a shared room. Pick another picture',
  roomMade:'Room {code} is ready. Share the code with friends',roomJoined:'You joined room {code}',joinMsg:'{nm} joined',leftMsg:'{nm} left',nowHost:'You’re the host now',joinedPuzzle:'Opened the host’s puzzle',newPuzzleHost:'Started a new puzzle',guest:'Guest',
- chat:'Chat',copyCode:'Copy code',leave:'Leave',chatPh:'Send a message',send:'Send',copied:'Invite link copied',codeIs:'Room code: {code}',inviteText:'Let’s do a Jogak puzzle together! Room code: {code}',people:'{n} here',host:'host',you:'you',roomLeft:'You left the room',roomL:'Room {code}',players:'Players',ms_first:'First piece!',ms_firstS:'Nice start',ms_edge:'Border done!',ms_edgeS:'Now fill in the middle',ms_t1:'One third done',ms_t1S:'{n} pieces to go',ms_half:'Halfway there',ms_halfS:'{n} pieces to go',ms_t2:'Two thirds done',ms_t2S:'The end is in sight',ms_last10:'Last {n} pieces',ms_last10S:'The finish is in sight',ms_last5:'Last {n} pieces',ms_last5S:'Almost there',ms_last3:'Just {n} left',ms_last3S:'A little more!',ms_last1:'One piece left',ms_last1S:'This one finishes it',combo:'Combo ×{n}',bestCombo:'Best combo',mic:'Speak to send',micOn:'Listening. Tap again to stop',contrib:'{nm} {n}',invite:'Invite',joinLink:'Join with code',mpHC:'Invite friends',mpSubC:'Make a room for this puzzle. Share the code and friends can solve it with you.',mpHJ:'Join with a code',mpSubJ:'Enter the four-letter code your friend sent you.',rpT:'Playing together',rpCap:'Share this code with friends',copyInvite:'Copy invite link',leaveRoom:'Leave room',chatT:'Chat',cont:'In progress',hostChoosing:'Host is choosing',roomNoteG2:'The host’s pick shows here',hostPicksT:'The host picks the picture',tMine:'My photos',delQ:'Delete?',del:'Delete photo',delDone:'Photo deleted',lbT:'Lobby',lbCodeL:'Room code',lbStart:'Everyone’s here, start',lbWaitH:'{n} here. Friends show up here as they join',lbWaitG:'The puzzle opens when the host starts',lbChange:'Change picture',withF:'With friends',mpSubB:'Make a room and you get a code. Play puzzle after puzzle together in the same room.',mpHL:'Play with friends',mpSubL:'Open a lobby and share the code. Start together once everyone is in.',openLobby:'Open lobby',toLobby:'Use this in the lobby',rmCont:'Remove from list',rmDone:'Removed from in progress',dice:'Randomize',avT:'Tap to change',startRoom:'Start for everyone',hostPicks:'Back to the room',roomNoteH:'Your pick opens for everyone in the room',roomNoteG:'The host picks the picture',hintL:'Placement hint',hintS:'Shows where a piece fits as you bring it close (H)',hintOn:'Placement hint on',hintOff:'Placement hint off',factL:'Did you know',continueN:'Continue · {l}/{n}',restart:'Start over'}};
+ chat:'Chat',copyCode:'Copy code',leave:'Leave',chatPh:'Send a message',send:'Send',copied:'Invite link copied. Paste it to your friends',copiedShort:'Copied',codeIs:'Room code: {code}',inviteText:'Let’s do a Jogak puzzle together! Room code: {code}',people:'{n} here',host:'host',you:'you',roomLeft:'You left the room',roomL:'Room {code}',players:'Players',ms_first:'First piece!',ms_firstS:'Nice start',ms_edge:'Border done!',ms_edgeS:'Now fill in the middle',ms_t1:'One third done',ms_t1S:'{n} pieces to go',ms_half:'Halfway there',ms_halfS:'{n} pieces to go',ms_t2:'Two thirds done',ms_t2S:'The end is in sight',ms_last10:'Last {n} pieces',ms_last10S:'The finish is in sight',ms_last5:'Last {n} pieces',ms_last5S:'Almost there',ms_last3:'Just {n} left',ms_last3S:'A little more!',ms_last1:'One piece left',ms_last1S:'This one finishes it',combo:'Combo ×{n}',bestCombo:'Best combo',mic:'Speak to send',micOn:'Listening. Tap again to stop',contrib:'{nm} {n}',invite:'Invite',joinLink:'Join with code',mpHC:'Invite friends',mpSubC:'Make a room for this puzzle. Share the code and friends can solve it with you.',mpHJ:'Join with a code',mpSubJ:'Enter the four-letter code your friend sent you.',rpT:'Playing together',rpCap:'Share this code with friends',copyInvite:'Copy invite link',leaveRoom:'Leave room',chatT:'Chat',cont:'In progress',lvT:'Leave the room?',lvS:'The puzzle you were on stays in your In progress list to finish on your own.',lvSH:'If the host leaves, the room closes. The puzzle stays in everyone’s In progress list.',lvYes:'Leave',cancel:'Cancel',hostChoosing:'Host is choosing',roomNoteG2:'The host’s pick shows here',hostPicksT:'The host picks the picture',tMine:'My photos',delQ:'Delete?',del:'Delete photo',delDone:'Photo deleted',lbT:'Lobby',lbCodeL:'Room code',lbStart:'Everyone’s here, start',lbWaitH:'{n} here. Friends show up here as they join',lbWaitG:'The puzzle opens when the host starts',lbChange:'Change picture',withF:'With friends',mpSubB:'Make a room and you get a code. Play puzzle after puzzle together in the same room.',mpHL:'Play with friends',mpSubL:'Open a lobby and share the code. Start together once everyone is in.',openLobby:'Open lobby',toLobby:'Use this in the lobby',rmCont:'Remove from list',rmDone:'Removed from in progress',dice:'Randomize',avT:'Tap to change',startRoom:'Start for everyone',hostPicks:'Back to the room',roomNoteH:'Your pick opens for everyone in the room',roomNoteG:'The host picks the picture',hintL:'Placement hint',hintS:'Shows where a piece fits as you bring it close (H)',hintOn:'Placement hint on',hintOff:'Placement hint off',factL:'Did you know',continueN:'Continue · {l}/{n}',restart:'Start over'}};
 const pathLang=/^\/en(\.html)?(\/|$)/.test(location.pathname)?'en':/^\/ko(\/|$)/.test(location.pathname)?'ko':null;
 let lang=pathLang||store.get('lang',(navigator.language||'ko').toLowerCase().startsWith('ko')?'ko':'en');if(!D[lang])lang='ko';
 const t=(k,v)=>String((D[lang]&&D[lang][k])??D.ko[k]??k).replace(/\{(\w+)\}/g,(m,x)=>v&&v[x]!=null?v[x]:m);
@@ -808,10 +812,10 @@ function drop(g,remote,who){const now=performance.now(),thr=remote?S*.22:Math.ma
   if(locked){fx.lock();buzz(14)}else if(joined){fx.join();buzz(8)}
   if(G.room&&RM&&RM.host&&G.locked>prevL){const nm=String(who||myName).slice(0,16);G.cb[nm]=(G.cb[nm]||0)+G.locked-prevL}
   {const xs=g.ps.map(p=>p.x),ys=g.ps.map(p=>p.y);progressFx(now,{me:!remote,lock:locked,join:joined,c:{x:(Math.min(...xs)+Math.max(...xs))/2+S/2,y:Math.min(...ys)}})}
-  hud();if(G.locked===G.N)finish(now);else if(!G.room)save()}
+  hud();if(G.locked===G.N)finish(now);else save()}
 function finish(now){if(G.done)return;G.done=true;G.tEnd=now;if(G.room&&!G.en)G.en=Date.now();G.fx=now+120;animTo=now+1800;ptr.drag=null;cv.style.cursor='default';
   setTimeout(fx.done,150);fit(true,{x:-S*.3,y:-S*.3,w:G.BW+S*.6,h:G.BH+S*.6});
-  const ms=elapsed(),key=`best:${G.id}:${G.N}`,prev=store.get(key,0),isNew=!G.room&&(!prev||ms<prev);if(isNew)store.set(key,ms);if(!G.room){dropSave(G.id);doneSet.add(G.id);store.set('done',[...doneSet])}
+  const ms=elapsed(),key=`best:${G.id}:${G.N}`,prev=store.get(key,0),isNew=!G.room&&(!prev||ms<prev);if(isNew)store.set(key,ms);dropSave(G.id);doneSet.add(G.id);store.set('done',[...doneSet]);
   G.res={ms,isNew,prev};fillDone();if(G.room&&RM&&RM.host)pubBoard();setTimeout(()=>$('#done').classList.add('on'),1700);hud()}
 function fillDone(){const r=G.res||{ms:elapsed()},a=find(G.id);$('#dH').textContent=t(G.room?'dHroom':'dH');$('#dSub').textContent=`${nameOf(a)}${byOf(a)?' · '+byOf(a):''} · ${t('pieces',{n:G.N})}`;
   $('#dTm').textContent=fmt(r.ms);if(r.isNew&&r.prev){const b=document.createElement('span');b.className='nw';b.textContent=t('newBest');$('#dTm').append(b)}$('#dMv').textContent=t('mvN',{n:G.moves});
@@ -824,7 +828,7 @@ function hud(){if(!G)return;$('#pc').textContent=G.locked;$('#pn').textContent='
 setInterval(()=>{if(G&&(G.t0||G.st)&&!G.done)$('#clock').textContent=fmt(elapsed())},500);
 function peekPaint(){const k=$('#pkc');k.width=480;k.height=Math.round(480*G.BH/G.BW);k.getContext('2d').drawImage(G.art,0,0,k.width,k.height)}
 let tt=0;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)}
-function snap(){if(!G||G.done||G.room)return null;const gi=new Map();let n=0;return{art:G.id,n:G.n,seed:G.seed,moves:G.moves,el:Math.round(elapsed()),ord:G.order.map(p=>p.i),pos:G.pieces.map(p=>{let id=-1;if(p.g.ps.length>1){if(!gi.has(p.g))gi.set(p.g,n++);id=gi.get(p.g)}return[Math.round(p.x*10)/10,Math.round(p.y*10)/10,p.locked?1:0,id]})}}
+function snap(){if(!G||G.done)return null;const gi=new Map();let n=0;return{art:G.id,n:G.n,seed:G.seed,moves:G.moves,el:Math.round(elapsed()),ord:G.order.map(p=>p.i),pos:G.pieces.map(p=>{let id=-1;if(p.g.ps.length>1){if(!gi.has(p.g))gi.set(p.g,n++);id=gi.get(p.g)}return[Math.round(p.x*10)/10,Math.round(p.y*10)/10,p.locked?1:0,id]})}}
 let saves=(()=>{let o=store.get('saves',null);if(!o||typeof o!=='object'){o={};const old=store.get('save',null);if(old&&old.art)o[old.art]={...old,ts:Date.now()}}store.del('save');return o})();
 let doneSet=new Set(store.get('done',[]));
 function putSave(){const s=snap();if(!s)return;s.ts=Date.now();s.lk=G.locked;saves[s.art]=s;Object.keys(saves).sort((a,b)=>saves[b].ts-saves[a].ts).slice(12).forEach(k=>delete saves[k]);store.set('saves',saves)}
@@ -932,7 +936,9 @@ $('#dNew').onclick=()=>openMenu();
 
 /* ---------- together: one room per 4-letter code, host keeps the board ---------- */
 let roomNS,RM=null,myName=store.get('nick',''),mpFrom='menu';
-const PCOL=['#3b9bff','#f06292','#26a69a','#9575cd','#f4a62a','#ef6c57','#29b6d6','#7cb342'];
+const PCOL=['#3b9bff','#ff5c8a','#14b39a','#8b6cf0','#f5a524','#ff6b4a','#14b8d4','#6cbf3b'];
+const PBG=['#d6ebff','#ffd9e5','#c9f2e9','#e4dcff','#ffecc2','#ffdcd2','#c8f0f7','#ddf3cc'];
+const bgOf=c=>PBG[PCOL.indexOf(c)]||'#e8e8ee';
 const hcol=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return PCOL[Math.abs(h)%PCOL.length]};
 const EMO=['🦦','🐋','🦊','🦉','🐼','🐧','🐱','🐿️','🐰','🐨','🐢','🦔','🐝','🦋','🐙','🦭','🐳','🦩','🐸','🦥'];
 const NICK={ko:[['고요한','느긋한','반짝이는','다정한','졸린','용감한','수줍은','신난','포근한','엉뚱한','조용한','말랑한'],['수달','고래','여우','부엉이','판다','펭귄','고양이','다람쥐','토끼','코알라','거북이','고슴도치']],en:[['Calm','Sleepy','Sparkly','Brave','Shy','Cozy','Curious','Gentle','Lucky','Merry','Quiet','Fuzzy'],['Otter','Whale','Fox','Owl','Panda','Penguin','Cat','Squirrel','Rabbit','Koala','Turtle','Hedgehog']]};
@@ -968,7 +974,7 @@ async function applyBoard(bd){if(!RM||RM.host||!bd||typeof bd!=='object')return;
   G.locked=G.pieces.filter(p=>p.locked).length;G.moves=bd.mv|0;G.st=+bd.st||0;animTo=Math.max(animTo,now+700);dirty=true;
   G.cb={};if(bd.cb&&typeof bd.cb==='object')Object.entries(bd.cb).slice(0,10).forEach(([k,v])=>{if(typeof v==='number')G.cb[String(k).slice(0,16)]=v|0});progressFx(now,{me:false});
   if(G.locked>prevL)fx.lock();else if(new Set(G.pieces.map(p=>p.g)).size<prevG)fx.join();
-  hud();if(G.locked===G.N&&!G.done){G.en=+bd.en||Date.now();finish(now)}}
+  hud();if(G.locked===G.N&&!G.done){G.en=+bd.en||Date.now();finish(now)}else save()}
 function hostPeer(){let b=null;for(const p of RM.peers){const h=p.presence&&p.presence.host;if(typeof h==='number'&&(!b||h<b.presence.host||(h===b.presence.host&&p.peer<b.peer)))b=p}return b}
 function becomeHost(){RM.host=true;RM.hostTs=Date.now();RM.v=0;RM.seqs=new Map(RM.peers.filter(p=>!p.isMe).map(p=>[p.peer,(p.presence.d&&p.presence.d.s)||0]));pub({host:RM.hostTs,lb:RM.lb||null});pubBoard();bests()}
 function electHost(){if(!RM)return;const H=hostPeer();
@@ -998,7 +1004,7 @@ async function enterRoom(code,create){if(!roomNS){mpMsg(t(roomNS===null?'noRoomC
   closeMp();renderRoster();try{location.hash='r-'+code.toLowerCase()}catch(e){}
   if(create){pubBoard();sys(t('roomMade',{code}));if(G&&G.room)setTimeout(()=>toggleRpop(true),120);else{openMenu();toast(t('roomMade',{code}))}}else{sys(t('roomJoined',{code}));if(!(G&&G.room))openMenu()}}
 async function leaveRoom(){if(!RM)return;if(VC.on)vcStop();const r=RM;RM=null;r.unsub.forEach(f=>{try{f()}catch(e){}});clearInterval(r.iv);try{await r.nr.leave()}catch(e){}
-  if(G&&G.room){G.room=false;G.t0=0;G.acc=0;G.st=0}toggleChat(false);renderRoster();try{if(/^#r-/.test(location.hash))location.hash=''}catch(e){}dirty=true;hud()}
+  if(G&&G.room){const el=elapsed();G.room=false;G.acc=el;G.t0=0;G.st=0;if(!G.done)putSave()}toggleChat(false);renderRoster();try{if(/^#r-/.test(location.hash))location.hash=''}catch(e){}dirty=true;hud()}
 /* chat */
 const chat=$('#chat');let unread=0,bubT=0;
 const chatOpen=()=>chat.classList.contains('on');
@@ -1012,24 +1018,31 @@ function renderRoster(){renderRbar();if(RM)renderVoice();const on=!!RM;$('#roste
   $('#bTogether').hidden=on;$('#rCode').textContent=RM.code;$('#rpCode').textContent=RM.code;$('#chCode').textContent=t('chatT');$('#chCount').textContent=t('people',{n:Math.max(1,ps.length)});
   const av=$('#rAv'),fa=$('#fabAv'),pp=$('#chPeople');av.textContent='';fa.textContent='';pp.textContent='';
   ps.forEach(p=>{const mine=p.isMe&&p.sameTab,nm=mine?myName:pname(p),col=mine?RM.col:pcol(p),em=mine?me.em:pem(p);
-    const mk=()=>{const s=document.createElement('span');s.style.background=`color-mix(in srgb,${col} 30%,var(--card))`;s.textContent=em;s.title=nm;return s};
+    const mk=()=>{const s=document.createElement('span');s.style.background=`${bgOf(col)}`;s.textContent=em;s.title=nm;return s};
     if(av.children.length<5)av.append(mk());if(fa.children.length<3)fa.append(mk());
-    const c=document.createElement('span');c.className='chip';const d=document.createElement('i');d.style.background=`color-mix(in srgb,${col} 30%,var(--card))`;d.textContent=em;c.append(d,document.createTextNode(nm+(mine?` (${t('you')})`:'')+(H===p?` · ${t('host')}`:'')));pp.append(c)});bests()}
+    const c=document.createElement('span');c.className='chip';const d=document.createElement('i');d.style.background=`${bgOf(col)}`;d.textContent=em;c.append(d,document.createTextNode(nm+(mine?` (${t('you')})`:'')+(H===p?` · ${t('host')}`:'')));pp.append(c)});bests()}
 $('#chatFab').onclick=()=>{fx.ui();toggleChat()};$('#chClose').onclick=()=>toggleChat(false);$('#roster').onclick=()=>{fx.ui();toggleRpop()};
 $('#chForm').onsubmit=e=>{e.preventDefault();sendChat($('#chIn').value);$('#chIn').value=''};
-$('#chCopy').onclick=()=>{if(!RM)return;const tx=location.origin+location.pathname+'#r-'+RM.code.toLowerCase();try{navigator.clipboard.writeText(tx).then(()=>toast(t('copied')),()=>toast(t('codeIs',{code:RM.code})))}catch(e){toast(t('codeIs',{code:RM.code}))}};
-$('#chLeave').onclick=()=>{toggleRpop(false);leaveRoom();toast(t('roomLeft'))};
+async function copyText(tx){try{await navigator.clipboard.writeText(tx);return true}catch(e){try{const ta=document.createElement('textarea');ta.value=tx;ta.style.cssText='position:fixed;opacity:0';document.body.append(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok}catch(e2){return false}}}
+function copied(btn,ok,tx){if(!btn)return;const old=btn.dataset.l||btn.textContent;btn.dataset.l=old;btn.classList.add('ok');btn.textContent=ok?'✓ '+t('copiedShort'):tx;clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.textContent=t('copyInvite');btn.classList.remove('ok')},ok?1800:6000)}
+async function copyInvite(btn){if(!RM)return;const tx=location.origin+location.pathname+'#r-'+RM.code.toLowerCase(),ok=await copyText(tx);copied(btn,ok,tx);toast(ok?t('copied'):t('codeIs',{code:RM.code}));if(ok)fx.ui()}
+$('#chCopy').onclick=e=>copyInvite(e.currentTarget);
+function askLeave(){toggleRpop(false);$('#cfT').textContent=t('lvT');$('#cfS').textContent=t(RM&&RM.host&&RM.peers.length>1?'lvSH':'lvS');$('#cfNo').textContent=t('cancel');$('#cfYes').textContent=t('lvYes');$('#cfm').classList.add('on');setTimeout(()=>$('#cfNo').focus(),50)}
+$('#cfNo').onclick=()=>$('#cfm').classList.remove('on');$('#cfm').addEventListener('pointerdown',e=>{if(e.target.id==='cfm')$('#cfm').classList.remove('on')});
+$('#cfYes').onclick=()=>{$('#cfm').classList.remove('on');leaveRoom();toast(t('roomLeft'))};
+$('#chLeave').onclick=askLeave;
 /* together dialog */
 const mpd=$('#mpd');
 function mpMsg(m){$('#mpMsg').textContent=m||''}
-function mpRefresh(){const can=!!roomNS,J=mpFrom==='join',B=mpFrom==='both';$('#mpH').textContent=t(J?'mpHJ':B?'mpH':'mpHC');$('#mpSub').textContent=t(J?'mpSubJ':B?'mpSubB':'mpSubC');$('#mpCreate').hidden=J;$('#mpOrW').hidden=!B;$('#mpJoinW').hidden=!(J||B);$('#mpCreate').textContent=t('create');$('#mpCreate').disabled=$('#mpJoin').disabled=!can;if(mpd.classList.contains('on'))mpMsg(can?'':t(roomNS===null?'noRoomCap':'connecting'))}
-function paintAv(){const a=$('#mpAv');a.textContent=me.em;if(!PCOL.includes(me.col))me.col=pick(PCOL);a.style.background=`color-mix(in srgb,${me.col} 30%,var(--card))`}
+function mpRefresh(){const can=!!roomNS,J=mpFrom==='join',B=mpFrom==='both';$('#mpH').textContent=t(J?'mpHJ':B?'mpH':'mpHC');$('#mpSub').textContent=t(J?'mpSubJ':B?'mpSubB':'mpSubC');$('#mpCreate').hidden=J;$('#mpOrW').hidden=!B;$('#mpJoinW').hidden=!(J||B);$('#mpCreate').textContent=t('create');$('#mpCreate').disabled=$('#mpJoin').disabled=!can;mpPrimary();if(mpd.classList.contains('on'))mpMsg(can?'':t(roomNS===null?'noRoomCap':'connecting'))}
+function paintAv(){const a=$('#mpAv');a.textContent=me.em;if(!PCOL.includes(me.col))me.col=pick(PCOL);a.style.background=bgOf(me.col);const w=$('#mpCols');if(!w.children.length){w.innerHTML=PCOL.map((c,i)=>`<button type="button" data-c="${c}" style="background:${PBG[i]};--c:${c}" aria-label="${c}"></button>`).join('');w.onclick=e=>{const b=e.target.closest('button');if(!b)return;me.col=b.dataset.c;paintAv();fx.ui()}}w.querySelectorAll('button').forEach(b=>setP(b,b.dataset.c===me.col))}
 $('#mpAv').onclick=()=>{me.em=EMO[(EMO.indexOf(me.em)+1)%EMO.length];paintAv();fx.ui()};
 $('#mpDice').onclick=()=>{me.em=pick(EMO);me.col=pick(PCOL);$('#mpName').value=randNick();paintAv();fx.ui();const d=$('#mpDice');d.classList.remove('spin');void d.offsetWidth;d.classList.add('spin')};
 function openMp(code,from){mpFrom=from||'join';mpd.classList.add('on');if(!myName)myName=me.nm||'';$('#mpName').value=myName||randNick();paintAv();$('#mpCode').value=code||'';mpMsg('');mpRefresh();setTimeout(()=>(myName?(code?$('#mpJoin'):$('#mpCreate')):$('#mpName')).focus(),50)}
 function closeMp(){mpd.classList.remove('on')}
 $('#mpCreate').onclick=()=>enterRoom(newCode(),true);$('#mpJoin').onclick=()=>enterRoom($('#mpCode').value,false);
-$('#mpCode').onkeydown=e=>{if(e.key==='Enter')$('#mpJoin').click()};$('#mpCode').oninput=e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4)};
+$('#mpCode').onkeydown=e=>{if(e.key==='Enter')$('#mpJoin').click()};$('#mpCode').oninput=e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,4);mpPrimary()};
+function mpPrimary(){const j=mpFrom==='join'||$('#mpCode').value.length>0;$('#mpJoin').classList.toggle('pri',j);$('#mpJoin').classList.toggle('sec',!j);$('#mpCreate').classList.toggle('pri',!j);$('#mpCreate').classList.toggle('sec',j)}
 $('#mpX').onclick=closeMp;mpd.addEventListener('pointerdown',e=>{if(e.target===mpd)closeMp()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(mpd.classList.contains('on'))closeMp();else if(chatOpen())toggleChat(false)}});
 $('#bTogether').onclick=()=>{fx.ui();if(RM)toggleRpop(true);else if(G&&isU(G.id))toast(t('noCustomRoom'));else openMp('','hud')};
@@ -1132,10 +1145,10 @@ $('#vcFab').onclick=vcToggle;$('#rbVc').onclick=vcToggle;
 function followPick(){if(!RM||RM.host||!RM.lb)return;sel.art=RM.lb.a;sel.n=RM.lb.n;const a=find(sel.art);if(a&&a.cat!==tab)tab=a.cat;if(!menu.classList.contains('off'))renderPics();else bests();
   const el=$(`.pic[data-id="${sel.art}"]`);if(el&&!menu.classList.contains('off'))el.scrollIntoView({block:'nearest',behavior:'smooth'})}
 function renderRbar(){const on=!!RM;$('#rbar').hidden=!on;$('#bJoin').hidden=on;if(!on)return;const ps=RM.peers.filter(p=>p.kind==='viewer'),av=$('#rbAv');av.textContent='';
-  const H=hostPeer();(ps.length?ps:[{isMe:true,sameTab:true}]).forEach(p=>{const mine=p.isMe&&p.sameTab,col=mine?RM.col:pcol(p),c=document.createElement('span'),d=document.createElement('i');c.className='chip';d.style.background=`color-mix(in srgb,${col} 30%,var(--card))`;d.textContent=mine?me.em:pem(p);
+  const H=hostPeer();(ps.length?ps:[{isMe:true,sameTab:true}]).forEach(p=>{const mine=p.isMe&&p.sameTab,col=mine?RM.col:pcol(p),c=document.createElement('span'),d=document.createElement('i');c.className='chip';d.style.background=`${bgOf(col)}`;d.textContent=mine?me.em:pem(p);
     c.append(d,document.createTextNode((mine?myName:pname(p))+(mine?` (${t('you')})`:'')+(((mine&&RM.host)||(H&&H===p))?` · ${t('host')}`:'')));if(mine?VC.on:p.presence&&p.presence.vo){const v=document.createElement('span');v.className='vo';v.textContent='🎙';c.append(v)}av.append(c)});
   $('#rbCode').textContent=t('roomL',{code:RM.code})}
-$('#rbCopy').onclick=()=>$('#chCopy').click();$('#rbLeave').onclick=()=>{leaveRoom();toast(t('roomLeft'))};
+$('#rbCopy').onclick=e=>copyInvite(e.currentTarget);$('#rbLeave').onclick=askLeave;
 
 /* ---------- cursor feel: near-snap hint, table ripples ---------- */
 let hintOn=store.get('hint',false);
@@ -1175,7 +1188,7 @@ $('#chMic').onclick=()=>{if(!dict)return;if(dictOn){dict.stop().catch(()=>{});re
 /* ---------- boot ---------- */
 async function boot(data){resize();applyLang();initDict();renderPics();loadMine();
   roomNS=window.Peer?peerRoomNS():null;mpRefresh();
-  const hm=/^#r-([a-z0-9]{4})$/i.exec(location.hash||'');if(hm)openMp(hm[1].toUpperCase(),'both');
+  const hm=/^#r-([a-z0-9]{4})$/i.exec(location.hash||'');if(hm)openMp(hm[1].toUpperCase(),'join');
   const s=data&&data.pos&&data;if(s&&!hm){try{if(await restore(s))return}catch(e){}}const a=find(sel.art);if(a&&!a.fn)loadImg(a.id).catch(()=>{})}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??null);
 }
