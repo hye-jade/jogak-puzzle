@@ -9,4 +9,4 @@
 
 ## 언어별 링크
 - `/` 브라우저 언어(또는 마지막 선택), `/ko` 한국어, `/en` 영어
-- `en.html`은 `index.html`과 같은 앱이고 링크 미리보기 문구만 영어예요. `index.html`을 고치면 `en.html`도 같이 다시 만들어 주세요.
+- `ko.html`, `en.html`은 `index.html`과 같은 앱이에요(`en.html`은 링크 미리보기 문구만 영어). `index.html`을 고치면 두 파일도 같이 다시 만들어 주세요.
