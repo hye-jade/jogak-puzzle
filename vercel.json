@@ -1,0 +1,8 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/en/", "destination": "/en.html" },
+    { "source": "/ko", "destination": "/index.html" },
+    { "source": "/ko/", "destination": "/index.html" }
+  ]
+}
