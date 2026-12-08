@@ -78,15 +78,26 @@ button:focus-visible,label:focus-within,.pic:focus-visible{outline:3px solid var
 #peek{position:fixed;left:16px;bottom:16px;width:clamp(150px,22vw,290px);padding:8px;background:var(--card);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.18),0 0 0 1px var(--line);z-index:4;opacity:0;transform:translateY(12px) scale(.97);pointer-events:none;transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1)}
 #peek.on{opacity:1;transform:none}
 #peek canvas{display:block;width:100%;height:auto;border-radius:8px}
-#toast{z-index:30!important;position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:6;white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}
+#toast{z-index:30!important;position:fixed;left:50%;bottom:68px;transform:translate(-50%,16px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:6;white-space:nowrap;max-width:calc(100vw - 32px);overflow:hidden;text-overflow:ellipsis}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 </style>
 <div id="peek" aria-hidden="true"><canvas id="pkc"></canvas></div>
 <div id="toast" role="status"></div>
 <style>
+#chn{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px;z-index:5}
+.cp{height:40px;padding:0 10px 0 12px;border-radius:20px;border:0;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 6px 18px rgba(0,0,0,.12),0 0 0 1px var(--line);display:flex;align-items:center;gap:7px;font-size:13px;font-weight:500;cursor:pointer;color:var(--ink);transition:transform .15s,opacity .2s;white-space:nowrap}
+.cp:not(:disabled):hover{transform:translateY(-2px)}.cp:disabled{opacity:.4;cursor:default}
+.cp i{font-style:normal;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--accg);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:600}
+.cp span{font-size:15px;line-height:1}
+@media (max-width:600px){.cp b{display:none}.cp{padding:0 8px 0 10px}}
+</style>
+<div id="chn" hidden><button class="cp" id="cpFlash"><span>✨</span><b id="cpFlashL">자리 반짝</b><i id="cpFlashN">3</i></button><button class="cp" id="cpPlace"><span>🧲</span><b id="cpPlaceL">한 조각 넣기</b><i id="cpPlaceN">3</i></button></div>
+<style>
 #ms{position:fixed;top:92px;left:50%;transform:translateX(-50%);z-index:6;pointer-events:none;display:grid;justify-items:center;gap:4px;padding:16px 30px 14px;border-radius:22px;background:var(--card);box-shadow:0 18px 50px rgba(0,0,0,.22),0 0 0 1px var(--line);opacity:0;visibility:hidden;text-align:center;max-width:calc(100vw - 32px)}
 #ms b{font:700 clamp(26px,4vw,36px)/1.15 "Gowun Batang",serif;letter-spacing:-.02em;color:var(--accent);background:var(--accg);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding:0 2px}
 #ms span{font-size:15px;color:var(--mut)}
+#ms b,#ms span{word-break:keep-all;white-space:nowrap}
+@media(max-width:600px){#ms{top:76px;padding:12px 22px 11px}#ms b{font-size:24px}#ms span{font-size:13.5px}}
 #ms.on{visibility:visible;animation:msIn 2.6s cubic-bezier(.2,.9,.25,1.2) forwards}
 @keyframes msIn{0%{opacity:0;transform:translate(-50%,-14px) scale(.7)}12%{opacity:1;transform:translate(-50%,0) scale(1.06)}20%{transform:translate(-50%,0) scale(1)}82%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-10px) scale(.96)}}
 #bLang{display:none!important}
@@ -130,7 +141,7 @@ button:focus-visible,label:focus-within,.pic:focus-visible{outline:3px solid var
 .sw input:focus-visible+i{outline:3px solid var(--accent);outline-offset:2px}
 @media (max-width:1060px){.ib .cv{display:none}}
 </style>
-<div id="gpop" role="dialog" aria-label="판 위 그림 진하기"><div class="gh"><label for="gr">판 위 그림 진하기</label><output id="gv" for="gr"></output></div><input type="range" id="gr" min="0" max="70" step="1"><div class="gq"><button data-v="0">끄기</button><button data-v="10">흐리게</button><button data-v="28">보통</button><button data-v="55">진하게</button></div><label class="sw" for="hintCk"><span><b id="hintL">자리 힌트</b><small id="hintS">조각을 가까이 가져가면 맞는 자리를 알려 줘요 (H)</small></span><input type="checkbox" id="hintCk" role="switch"><i aria-hidden="true"></i></label></div>
+<div id="gpop" role="dialog" aria-label="판 위 그림 진하기"><div class="gh"><label for="gr">판 위 그림 진하기</label><output id="gv" for="gr"></output></div><input type="range" id="gr" min="0" max="70" step="1"><div class="gq"><button data-v="0">끄기</button><button data-v="10">흐리게</button><button data-v="28">보통</button><button data-v="55">진하게</button></div><label class="sw" for="magCk"><span><b id="magL">자석 모드</b><small id="magS">조각이 조금 멀리서도 제자리에 쏙 붙어요</small></span><input type="checkbox" id="magCk" role="switch"><i aria-hidden="true"></i></label><label class="sw" for="hintCk"><span><b id="hintL">자리 힌트</b><small id="hintS">조각을 가까이 가져가면 맞는 자리를 알려 줘요 (H)</small></span><input type="checkbox" id="hintCk" role="switch"><i aria-hidden="true"></i></label></div>
 
 
 <style>
@@ -213,7 +224,7 @@ button:focus-visible,label:focus-within,.pic:focus-visible{outline:3px solid var
   <div class="mw">
     <div class="brand">
       <div><h1>조각</h1><p>그림을 고르고 조각 수를 정하면 테이블 위에 흩어 놓아 드려요. 맞는 조각끼리 가까이 대면 딸깍 붙어요.</p></div>
-      <div class="topr"><button class="ib ti" id="mMus" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path class="off" d="M3 3l18 18"/></svg></button><button class="ib ti" id="mSnd" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M17 9a4 4 0 010 6M19.5 6.5a8 8 0 010 11"/><path class="off" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button><span class="vsep" aria-hidden="true"></span><button class="tl" id="bJoin">함께 하기</button><span class="vsep" aria-hidden="true"></span><div class="langs" id="langs" role="group" aria-label="Language"><button data-l="ko" aria-pressed="false">한국어</button><span aria-hidden="true">·</span><button data-l="en" aria-pressed="false">English</button></div></div>
+      <div class="topr"><button class="pfbtn" id="bProf"></button><span class="vsep" aria-hidden="true"></span><button class="ib ti" id="mMus" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/><path class="off" d="M3 3l18 18"/></svg></button><button class="ib ti" id="mSnd" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="on" d="M17 9a4 4 0 010 6M19.5 6.5a8 8 0 010 11"/><path class="off" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button><span class="vsep" aria-hidden="true"></span><button class="tl" id="bJoin">함께 하기</button><span class="vsep" aria-hidden="true"></span><div class="langs" id="langs" role="group" aria-label="Language"><button data-l="ko" aria-pressed="false">한국어</button><span aria-hidden="true">·</span><button data-l="en" aria-pressed="false">English</button></div></div>
     </div>
     <div class="opts">
       <div id="rbar" hidden><b id="rbCode"></b><span class="vsep" aria-hidden="true"></span><span id="rbAv"></span><span class="sp"></span><button class="mini vcb" id="rbVc" aria-pressed="false"></button><button class="mini" id="rbCopy">초대 문구 복사</button><button class="mini" id="rbLeave">나가기</button></div>
@@ -253,9 +264,9 @@ button:focus-visible,label:focus-within,.pic:focus-visible{outline:3px solid var
   <div class="dc">
     <h2 id="dH">완성했어요</h2>
     <p class="sub" id="dSub"></p>
-    <div class="tm" id="dTm"></div>
+    <div class="tm" id="dTm"></div><p class="chal" id="dChal" hidden></p><p class="chal" id="dBadge" hidden></p>
     <dl><dt id="dt1">옮긴 횟수</dt><dd id="dMv"></dd><dt id="dt2">최고 기록</dt><dd id="dBest"></dd><dt id="dt3">최고 콤보</dt><dd id="dCombo"></dd></dl>
-    <div class="row"><button class="btn sec" id="dAgain">한 번 더</button><button class="btn pri" id="dNew">다른 그림</button></div>
+    <button class="lnk" id="dShare" style="display:block;margin:-12px auto 8px">기록 공유</button><div class="row"><button class="btn sec" id="dAgain">한 번 더</button><button class="btn pri" id="dNew">다른 그림</button></div>
   </div>
 </div>
 <style>
@@ -366,6 +377,45 @@ button:focus-visible,label:focus-within,.pic:focus-visible{outline:3px solid var
   <div class="rcode" id="rpCode"></div><p class="rcap" id="rpCap"></p><button class="btn pri wide" id="chCopy">초대 문구 복사</button>
   <div id="chPeople"></div><button class="lnk danger" id="chLeave">방 나가기</button></div>
 <div id="cfm" class="modal" role="alertdialog" aria-modal="true" aria-labelledby="cfT"><div class="dc" style="width:min(360px,100%)"><h2 id="cfT" style="font-size:26px"></h2><p class="sub" id="cfS" style="margin-bottom:22px"></p><div class="row"><button class="btn sec" id="cfNo"></button><button class="btn pri" id="cfYes" style="background:#d64545;box-shadow:none"></button></div></div></div>
+<style>
+.pfbtn{width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;font-size:18px;line-height:1;display:grid;place-items:center;transition:transform .2s cubic-bezier(.2,.9,.3,1.4)}
+.pfbtn:hover{transform:scale(1.08)}
+.chal{margin:10px 0 0;font-size:14px;color:var(--accent);font-weight:500}
+.pfc{width:min(600px,100%);max-height:min(860px,calc(100vh - 40px));overflow-y:auto;padding:26px 26px 20px}
+.pfh{display:flex;align-items:center;gap:14px;margin-bottom:16px}.pfh .av{cursor:default}.pfh b{display:block;font-size:20px}.pfh small{color:var(--mut);font-size:13px}
+.pfst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.pfst div{background:var(--tbl2);border-radius:12px;padding:10px 12px;display:grid}.pfst b{font-size:20px;font-variant-numeric:tabular-nums}.pfst span{font-size:12px;color:var(--mut)}
+.pfc h3{font-size:14px;margin:22px 0 10px}
+.q{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;margin-bottom:10px;font-size:14px}.q small{color:var(--mut);font-variant-numeric:tabular-nums}
+.q .qb{grid-column:1/-1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.q .qb i{display:block;height:100%;background:var(--accg);border-radius:3px}
+.q.ok{color:var(--accent);font-weight:500}
+.pfb{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.bd{border-radius:14px;padding:12px 10px;background:var(--tbl2);display:grid;justify-items:center;text-align:center;gap:3px}
+.bd span{font-size:26px;line-height:1.1}.bd b{font-size:13px}.bd small{font-size:11px;color:var(--mut);line-height:1.35}
+.bd.lk span{filter:grayscale(1);opacity:.35}.bd.lk b{color:var(--mut)}
+.bd .qb{width:100%;height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:4px}.bd .qb i{display:block;height:100%;background:var(--accg)}
+.cl{margin-bottom:12px}.cl p{margin:0 0 6px;font-size:13px;color:var(--mut)}.cl p b{color:var(--ink)}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:5px}
+.cg span{aspect-ratio:3/2;border-radius:5px;overflow:hidden;position:relative;background:var(--tbl2)}
+.cg img,.cg canvas{width:100%;height:100%;object-fit:cover;display:block}.cg span.no img,.cg span.no canvas{filter:grayscale(1);opacity:.28}
+.fr2{display:flex;flex-wrap:wrap;gap:6px}.fr2 .chip small{color:var(--mut);margin-left:4px}
+.pfx{margin-top:22px;border-top:1px solid var(--line);padding-top:12px;font-size:14px}.pfx summary{cursor:pointer;color:var(--mut)}.pfx p{font-size:13px;color:var(--mut)}
+.pfx textarea{width:100%;margin:8px 0;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px;font:12px/1.4 ui-monospace,monospace}
+@media (max-width:520px){.pfst{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){#fact{top:calc(70px + env(safe-area-inset-top,0px));bottom:auto!important;left:12px;right:12px;width:auto;transform:translateY(-12px)}#fact.on{transform:none}#chn{left:12px;transform:none;bottom:calc(14px + env(safe-area-inset-bottom,0px))}#peek{bottom:64px}}
+@media(max-width:600px){.topr{left:max(14px,env(safe-area-inset-left,0px));right:max(14px,env(safe-area-inset-right,0px));top:max(12px,env(safe-area-inset-top,0px));gap:2px;justify-content:space-between}.topr .vsep{display:none}.topr .tl,.topr .langs button{white-space:nowrap;font-size:13.5px}.topr .ib{min-width:38px;padding:0 6px}.brand{margin-top:46px}}
+@media(max-width:600px){#ms{top:auto;bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
+</style>
+<div id="prof" class="modal" role="dialog" aria-modal="true" aria-labelledby="pfName"><div class="dc pfc">
+  <button class="x" id="pfX" aria-label="닫기"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="pfh"><span class="av" id="pfAv"></span><div><b id="pfName"></b><small id="pfSince"></small></div></div>
+  <div class="pfst" id="pfStats"></div>
+  <h3 id="pfQT">이번 주 퀘스트</h3><div id="pfQ"></div>
+  <h3 id="pfBT">배지</h3><div class="pfb" id="pfB"></div>
+  <h3 id="pfCT">컬렉션</h3><div id="pfC"></div>
+  <h3 id="pfFT">함께한 친구</h3><div class="fr2" id="pfF"></div>
+  <details class="pfx"><summary id="pfXT">다른 기기로 기록 옮기기</summary><p id="pfXS"></p><button class="mini" id="pfExp">기록 코드 복사</button><textarea id="pfIn" rows="3" spellcheck="false"></textarea><button class="mini" id="pfImp">붙여 넣은 코드 불러오기</button></details>
+</div></div>
 <div id="rmUI" hidden>
   <button class="fab vfab" id="vcFab" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0013 0M12 17.5V21"/><path class="off" d="M4 4l16 16"/></svg></button>
   <button class="fab" id="chatFab" aria-label="채팅" aria-expanded="false"><span id="fabAv"></span><svg viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 01-10.9 6.7L4.5 19.5l1.3-4.2A7.5 7.5 0 1120 11.5z"/></svg><i id="chatDot" hidden></i></button>
@@ -398,24 +448,24 @@ const D={ko:{title:'조각 직소 퍼즐',menu:'그림 고르기',peek:'원본',
  note:'명화는 시카고 미술관과 메트로폴리탄 미술관의 퍼블릭 도메인(CC0) 소장품, 사진은 NASA·ESA·CSA·STScI 공개 이미지예요. 내 사진은 기기 안에서만 쓰이고 어디에도 올라가지 않아요.',
  best:'이 그림 {n}조각 최고 기록 {t}',upMake:'내 사진으로 만들기',upDrop:'(끌어다 놓아도 돼요)',myPhoto:'내 사진',upChange:'다시 누르면 바꾸기',upLocal:'기기 안에서만 쓰여요',illuBy:'조각 일러스트',
  dH:'완성했어요',dHroom:'함께 완성했어요',moves:'옮긴 횟수',bestL:'최고 기록',again:'한 번 더',newPic:'다른 그림',newBest:'새 기록',mvN:'{n}회',noRec:'내 사진은 기록하지 않아요',roomRec:'함께 맞춘 판은 기록하지 않아요',pieces:'{n}조각',
- tidyNone:'정리할 낱개 조각이 없어요',tidyEdge:'가장자리 조각 {n}개를 판 가까이 모았어요',tidyAll:'조각을 가지런히 놓았어요',hint:'조각을 끌어 맞춰 보세요 · 빈 곳을 끌면 화면이 움직여요',resumed:'하던 퍼즐을 이어서 열었어요',imgOnly:'이미지 파일만 쓸 수 있어요',badImg:'이 사진은 열 수 없어요',loadFail:'그림을 불러오지 못했어요. 잠시 뒤 다시 해 주세요',
+ tidyNone:'정리할 낱개 조각이 없어요',tidyEdge:'가장자리 조각 {n}개를 판 가까이 모았어요',tidyAll:'조각을 가지런히 놓았어요',hint:'조각을 끌어 맞춰 보세요 · 빈 곳을 끌면 화면이 움직여요',hintT:'판은 두 손가락으로 움직여요',resumed:'하던 퍼즐을 이어서 열었어요',imgOnly:'이미지 파일만 쓸 수 있어요',badImg:'이 사진은 열 수 없어요',loadFail:'그림을 불러오지 못했어요. 잠시 뒤 다시 해 주세요',
  mpH:'함께 맞추기',mpSub:'방을 만들고 코드 네 글자를 친구에게 알려 주세요. 같은 퍼즐을 실시간으로 같이 맞춰요.',mpName:'내 이름',mpNamePh:'이름',create:'새 방 만들기',createThis:'지금 퍼즐로 방 만들기',mpOr:'또는 코드로 들어가기',mpJoin:'들어가기',
  mpFine:'초대 링크를 받은 사람은 누구나 바로 들어올 수 있어요. 음성 채팅은 켠 사람끼리만 연결돼요.',close:'닫기',connecting:'연결을 확인하는 중이에요…',
  noRoomCap:'연결 도구를 불러오지 못했어요. 새로고침해 주세요.',badCode:'코드 네 글자를 확인해 주세요',roomFail:'방에 들어가지 못했어요. 잠시 뒤 다시 해 주세요',roomLost:'방장이 나가서 방이 닫혔어요',vcOn:'음성 켜기',vcOff:'음성 끄기',micDenied:'마이크를 쓸 수 없어요. 브라우저에서 마이크를 허용해 주세요',vcJoined:'음성 채팅을 켰어요',notFound:'방을 찾지 못했어요. 코드를 다시 확인해 주세요',waitHost:'방장의 퍼즐을 불러오는 중이에요…',hostOnly:'방장만 할 수 있어요',noCustomRoom:'함께 하기에서는 내 사진을 쓸 수 없어요. 다른 그림을 골라 주세요',
  roomMade:'{code} 방을 만들었어요. 친구에게 코드를 알려 주세요',roomJoined:'{code} 방에 들어왔어요',joinMsg:'{nm} 님이 들어왔어요',leftMsg:'{nm} 님이 나갔어요',nowHost:'이제 내가 방장이에요',joinedPuzzle:'방장의 퍼즐을 열었어요',newPuzzleHost:'새 퍼즐을 열었어요',guest:'손님',
- chat:'채팅',copyCode:'코드 복사',leave:'나가기',chatPh:'메시지 보내기',send:'보내기',copied:'초대 링크를 복사했어요. 친구에게 붙여 넣어 보내 주세요',copiedShort:'복사됐어요',codeIs:'방 코드: {code}',inviteText:'조각 퍼즐 같이 맞추자! 방 코드: {code}',people:'{n}명 접속 중',host:'방장',you:'나',roomLeft:'방에서 나왔어요',roomL:'방 {code}',players:'함께한 사람',ms_first:'첫 조각!',ms_firstS:'좋은 시작이에요',ms_edge:'테두리 완성!',ms_edgeS:'이제 안쪽을 채워 볼까요',ms_t1:'3분의 1 완성',ms_t1S:'{n}조각 남았어요',ms_half:'절반 왔어요',ms_halfS:'{n}조각 남았어요',ms_t2:'3분의 2 완성',ms_t2S:'끝이 보여요',ms_last10:'마지막 {n}조각',ms_last10S:'끝이 보이기 시작해요',ms_last5:'마지막 {n}조각',ms_last5S:'거의 다 왔어요',ms_last3:'이제 {n}조각',ms_last3S:'조금만 더!',ms_last1:'마지막 한 조각',ms_last1S:'이 조각이면 완성이에요',combo:'콤보 ×{n}',bestCombo:'최고 콤보',mic:'말해서 보내기',micOn:'듣는 중이에요. 다시 누르면 멈춰요',contrib:'{nm} {n}',invite:'친구 초대',joinLink:'초대 코드로 참여',mpHC:'친구 초대',mpSubC:'지금 퍼즐로 방을 만들어요. 코드를 친구에게 알려 주면 같이 맞출 수 있어요.',mpHJ:'코드로 참여하기',mpSubJ:'친구에게 받은 코드 네 글자를 입력해 주세요.',rpT:'같이 하는 중',rpCap:'친구에게 이 코드를 알려 주세요',copyInvite:'초대 링크 복사',leaveRoom:'방 나가기',chatT:'채팅',cont:'하던 퍼즐',lvT:'방에서 나갈까요?',lvS:'지금 맞추던 퍼즐은 하던 퍼즐에 남아서 혼자 이어서 할 수 있어요.',lvSH:'방장이 나가면 방이 닫혀요. 지금 맞추던 퍼즐은 모두의 하던 퍼즐에 남아요.',lvYes:'나가기',cancel:'취소',hostChoosing:'방장이 고르는 중',roomNoteG2:'방장이 고르는 그림이 여기 표시돼요',hostPicksT:'그림은 방장이 골라요',tMine:'내 사진',delQ:'지울까요?',del:'사진 지우기',delDone:'사진을 지웠어요',lbT:'대기실',lbCodeL:'방 코드',lbStart:'다 모였어요, 시작',lbWaitH:'{n}명이 모였어요. 친구가 들어오면 여기에 나타나요',lbWaitG:'방장이 시작하면 바로 열려요',lbChange:'그림 바꾸기',withF:'친구와 함께',mpSubB:'방을 만들면 코드가 생겨요. 같은 방에서 퍼즐을 여러 개 이어서 함께 할 수 있어요.',mpHL:'친구와 함께',mpSubL:'대기실을 열고 코드를 친구에게 알려 주세요. 다 모이면 같이 시작해요.',openLobby:'대기실 열기',toLobby:'이 그림으로 대기실 가기',rmCont:'목록에서 빼기',rmDone:'하던 퍼즐 목록에서 뺐어요',dice:'무작위로 바꾸기',avT:'눌러서 동물 바꾸기',startRoom:'모두와 시작하기',hostPicks:'함께 하던 퍼즐로',roomNoteH:'고른 그림이 방 모두에게 열려요',roomNoteG:'그림은 방장이 골라요',hintL:'자리 힌트',hintS:'조각을 가까이 가져가면 맞는 자리를 알려 줘요 (H)',hintOn:'자리 힌트를 켰어요',hintOff:'자리 힌트를 껐어요',factL:'알고 계셨나요',continueN:'이어서 하기 · {l}/{n}',restart:'처음부터 다시'},
+ chat:'채팅',copyCode:'코드 복사',leave:'나가기',chatPh:'메시지 보내기',send:'보내기',copied:'초대 링크를 복사했어요. 친구에게 붙여 넣어 보내 주세요',copiedShort:'복사됐어요',codeIs:'방 코드: {code}',inviteText:'조각 퍼즐 같이 맞추자! 방 코드: {code}',people:'{n}명 접속 중',host:'방장',you:'나',roomLeft:'방에서 나왔어요',roomL:'방 {code}',players:'함께한 사람',ms_first:'첫 조각!',ms_firstS:'좋은 시작이에요',ms_edge:'테두리 완성!',ms_edgeS:'이제 안쪽을 채워 볼까요',ms_t1:'3분의 1 완성',ms_t1S:'{n}조각 남았어요',ms_half:'절반 왔어요',ms_halfS:'{n}조각 남았어요',ms_t2:'3분의 2 완성',ms_t2S:'끝이 보여요',ms_last10:'마지막 {n}조각',ms_last10S:'끝이 보이기 시작해요',ms_last5:'마지막 {n}조각',ms_last5S:'거의 다 왔어요',ms_last3:'이제 {n}조각',ms_last3S:'조금만 더!',ms_last1:'마지막 한 조각',ms_last1S:'이 조각이면 완성이에요',combo:'콤보 ×{n}',bestCombo:'최고 콤보',mic:'말해서 보내기',micOn:'듣는 중이에요. 다시 누르면 멈춰요',contrib:'{nm} {n}',invite:'친구 초대',joinLink:'초대 코드로 참여',mpHC:'친구 초대',mpSubC:'지금 퍼즐로 방을 만들어요. 코드를 친구에게 알려 주면 같이 맞출 수 있어요.',mpHJ:'코드로 참여하기',mpSubJ:'친구에게 받은 코드 네 글자를 입력해 주세요.',rpT:'같이 하는 중',rpCap:'친구에게 이 코드를 알려 주세요',copyInvite:'초대 링크 복사',leaveRoom:'방 나가기',chatT:'채팅',cont:'하던 퍼즐',magL:'자석 모드',magS:'조각이 조금 멀리서도 제자리에 쏙 붙어요',cpFlashL:'자리 반짝',cpPlaceL:'한 조각 넣기',cpNone:'남은 조각이 없어요',copied2:'기록 공유 문구를 복사했어요',tip2:'판은 두 손가락으로 움직이고 확대해요',pfT:'내 기록',pfSince:'{d}부터 맞추는 중',stDone:'완성',stPieces:'맞춘 조각',stPlay:'플레이',stCombo:'최고 콤보',pfQT:'이번 주 퀘스트',pfBT:'배지',pfCT:'컬렉션',pfFT:'함께한 친구',pfFN:'아직 함께 완성한 친구가 없어요. 함께 하기로 친구를 불러 보세요.',pfXT:'다른 기기로 기록 옮기기',pfXS:'로그인 없이 이 브라우저에 저장돼요. 다른 기기에서 이어 하려면 기록 코드를 복사해서 그쪽에 붙여 넣어 주세요.',pfExp:'기록 코드 복사',pfImp:'붙여 넣은 코드 불러오기',pfImpOk:'기록을 합쳤어요',pfImpBad:'코드를 읽지 못했어요',pfExpOk:'기록 코드를 복사했어요',q1:'이번 주 퍼즐 3판 완성',q2:'친구와 함께 2판 완성',q3:'이번 주 조각 500개 맞추기',withN:'함께 {n}번',badgeNew:'새 배지 · {b}',badgesNew:'새 배지 {k}개 · {b}',dShare:'기록 공유',shareTx:'조각 퍼즐 「{nm}」 {n}조각을 {t}에 완성했어요. 이길 수 있어요? {u}',chalTx:'친구 기록 {t}에 도전해 보세요',chalWin:'친구 기록 {t}보다 빨랐어요!',chalLose:'친구 기록 {t}까지 조금 모자랐어요',lvT:'방에서 나갈까요?',lvS:'지금 맞추던 퍼즐은 하던 퍼즐에 남아서 혼자 이어서 할 수 있어요.',lvSH:'방장이 나가면 방이 닫혀요. 지금 맞추던 퍼즐은 모두의 하던 퍼즐에 남아요.',lvYes:'나가기',cancel:'취소',hostChoosing:'방장이 고르는 중',roomNoteG2:'방장이 고르는 그림이 여기 표시돼요',hostPicksT:'그림은 방장이 골라요',tMine:'내 사진',delQ:'지울까요?',del:'사진 지우기',delDone:'사진을 지웠어요',lbT:'대기실',lbCodeL:'방 코드',lbStart:'다 모였어요, 시작',lbWaitH:'{n}명이 모였어요. 친구가 들어오면 여기에 나타나요',lbWaitG:'방장이 시작하면 바로 열려요',lbChange:'그림 바꾸기',withF:'친구와 함께',mpSubB:'방을 만들면 코드가 생겨요. 같은 방에서 퍼즐을 여러 개 이어서 함께 할 수 있어요.',mpHL:'친구와 함께',mpSubL:'대기실을 열고 코드를 친구에게 알려 주세요. 다 모이면 같이 시작해요.',openLobby:'대기실 열기',toLobby:'이 그림으로 대기실 가기',rmCont:'목록에서 빼기',rmDone:'하던 퍼즐 목록에서 뺐어요',dice:'무작위로 바꾸기',avT:'눌러서 동물 바꾸기',startRoom:'모두와 시작하기',hostPicks:'함께 하던 퍼즐로',roomNoteH:'고른 그림이 방 모두에게 열려요',roomNoteG:'그림은 방장이 골라요',hintL:'자리 힌트',hintS:'조각을 가까이 가져가면 맞는 자리를 알려 줘요 (H)',hintOn:'자리 힌트를 켰어요',hintOff:'자리 힌트를 껐어요',factL:'알고 계셨나요',continueN:'이어서 하기 · {l}/{n}',restart:'처음부터 다시'},
 en:{title:'Jogak Jigsaw',menu:'Pictures',peek:'Original',peekT:'Show original (P)',ghost:'Guide',ghostT:'Guide image strength (G toggles)',gTitle:'Guide image strength',tidy:'Tidy',tidyT:'Gather edge pieces near the board (T)',fit:'Fit to screen',fitT:'Fit to screen (F)',mus:'Music',musT:'Music (M)',snd:'Sound effects',sndT:'Sound effects (S)',together:'Together',table:'Puzzle table',
  gOff:'Off',gLow:'Faint',gMid:'Medium',gHigh:'Strong',gOffV:'Off',brand:'Jogak',sub:'Pick a picture and a piece count, and the pieces land on your table. Bring matching pieces close and they click together.',tArt:'Masterpieces',tPhoto:'Space & Earth',tIllu:'Illustrations',kinds:'Picture type',count:'Piece count',
  s24:'Quick',s48:'Steady',s96:'Leisurely',s150:'Deep',s216:'Challenge',resume:'Continue',start:'Start',loading:'Loading picture…',together2:'Play together',menuA:'New puzzle',
  note:'Paintings are public-domain (CC0) works from the Art Institute of Chicago and The Met; photos are public images from NASA, ESA, CSA and STScI. Your own photos stay on your device and are never uploaded.',
  best:'Best for {n} pieces: {t}',upMake:'Use my photo',upDrop:'(or drop it here)',myPhoto:'My photo',upChange:'Tap again to change',upLocal:'Stays on your device',illuBy:'Jogak illustration',
  dH:'Complete!',dHroom:'Finished together!',moves:'Moves',bestL:'Best time',again:'Play again',newPic:'New picture',newBest:'New best',mvN:'{n}',noRec:'Not recorded for your photos',roomRec:'Shared games aren’t recorded',pieces:'{n} pieces',
- tidyNone:'No loose pieces to tidy',tidyEdge:'Moved {n} edge pieces near the board',tidyAll:'Pieces tidied',hint:'Drag pieces to fit them · drag empty space to pan',resumed:'Picked up where you left off',imgOnly:'Image files only',badImg:'Couldn’t open that photo',loadFail:'Couldn’t load the picture. Please try again shortly',
+ tidyNone:'No loose pieces to tidy',tidyEdge:'Moved {n} edge pieces near the board',tidyAll:'Pieces tidied',hint:'Drag pieces to fit them · drag empty space to pan',hintT:'Use two fingers to move the board',resumed:'Picked up where you left off',imgOnly:'Image files only',badImg:'Couldn’t open that photo',loadFail:'Couldn’t load the picture. Please try again shortly',
  mpH:'Play together',mpSub:'Make a room and share its four-letter code. Everyone solves the same puzzle live.',mpName:'Your name',mpNamePh:'Name',create:'Create a room',createThis:'Create a room with this puzzle',mpOr:'or join with a code',mpJoin:'Join',
  mpFine:'Anyone with the invite link can join right away. Voice chat connects only people who turn it on.',close:'Close',connecting:'Checking the connection…',
  noRoomCap:'Couldn’t load the connection tool. Please refresh.',badCode:'Please check the four-letter code',roomFail:'Couldn’t join the room. Please try again shortly',roomLost:'The host left, so the room closed',vcOn:'Voice on',vcOff:'Voice off',micDenied:'Microphone blocked. Please allow it in your browser',vcJoined:'Voice chat is on',notFound:'Couldn’t find that room. Please check the code',waitHost:'Loading the host’s puzzle…',hostOnly:'Only the host can do that',noCustomRoom:'Your own photo can’t be used in a shared room. Pick another picture',
  roomMade:'Room {code} is ready. Share the code with friends',roomJoined:'You joined room {code}',joinMsg:'{nm} joined',leftMsg:'{nm} left',nowHost:'You’re the host now',joinedPuzzle:'Opened the host’s puzzle',newPuzzleHost:'Started a new puzzle',guest:'Guest',
- chat:'Chat',copyCode:'Copy code',leave:'Leave',chatPh:'Send a message',send:'Send',copied:'Invite link copied. Paste it to your friends',copiedShort:'Copied',codeIs:'Room code: {code}',inviteText:'Let’s do a Jogak puzzle together! Room code: {code}',people:'{n} here',host:'host',you:'you',roomLeft:'You left the room',roomL:'Room {code}',players:'Players',ms_first:'First piece!',ms_firstS:'Nice start',ms_edge:'Border done!',ms_edgeS:'Now fill in the middle',ms_t1:'One third done',ms_t1S:'{n} pieces to go',ms_half:'Halfway there',ms_halfS:'{n} pieces to go',ms_t2:'Two thirds done',ms_t2S:'The end is in sight',ms_last10:'Last {n} pieces',ms_last10S:'The finish is in sight',ms_last5:'Last {n} pieces',ms_last5S:'Almost there',ms_last3:'Just {n} left',ms_last3S:'A little more!',ms_last1:'One piece left',ms_last1S:'This one finishes it',combo:'Combo ×{n}',bestCombo:'Best combo',mic:'Speak to send',micOn:'Listening. Tap again to stop',contrib:'{nm} {n}',invite:'Invite',joinLink:'Join with code',mpHC:'Invite friends',mpSubC:'Make a room for this puzzle. Share the code and friends can solve it with you.',mpHJ:'Join with a code',mpSubJ:'Enter the four-letter code your friend sent you.',rpT:'Playing together',rpCap:'Share this code with friends',copyInvite:'Copy invite link',leaveRoom:'Leave room',chatT:'Chat',cont:'In progress',lvT:'Leave the room?',lvS:'The puzzle you were on stays in your In progress list to finish on your own.',lvSH:'If the host leaves, the room closes. The puzzle stays in everyone’s In progress list.',lvYes:'Leave',cancel:'Cancel',hostChoosing:'Host is choosing',roomNoteG2:'The host’s pick shows here',hostPicksT:'The host picks the picture',tMine:'My photos',delQ:'Delete?',del:'Delete photo',delDone:'Photo deleted',lbT:'Lobby',lbCodeL:'Room code',lbStart:'Everyone’s here, start',lbWaitH:'{n} here. Friends show up here as they join',lbWaitG:'The puzzle opens when the host starts',lbChange:'Change picture',withF:'With friends',mpSubB:'Make a room and you get a code. Play puzzle after puzzle together in the same room.',mpHL:'Play with friends',mpSubL:'Open a lobby and share the code. Start together once everyone is in.',openLobby:'Open lobby',toLobby:'Use this in the lobby',rmCont:'Remove from list',rmDone:'Removed from in progress',dice:'Randomize',avT:'Tap to change',startRoom:'Start for everyone',hostPicks:'Back to the room',roomNoteH:'Your pick opens for everyone in the room',roomNoteG:'The host picks the picture',hintL:'Placement hint',hintS:'Shows where a piece fits as you bring it close (H)',hintOn:'Placement hint on',hintOff:'Placement hint off',factL:'Did you know',continueN:'Continue · {l}/{n}',restart:'Start over'}};
+ chat:'Chat',copyCode:'Copy code',leave:'Leave',chatPh:'Send a message',send:'Send',copied:'Invite link copied. Paste it to your friends',copiedShort:'Copied',codeIs:'Room code: {code}',inviteText:'Let’s do a Jogak puzzle together! Room code: {code}',people:'{n} here',host:'host',you:'you',roomLeft:'You left the room',roomL:'Room {code}',players:'Players',ms_first:'First piece!',ms_firstS:'Nice start',ms_edge:'Border done!',ms_edgeS:'Now fill in the middle',ms_t1:'One third done',ms_t1S:'{n} pieces to go',ms_half:'Halfway there',ms_halfS:'{n} pieces to go',ms_t2:'Two thirds done',ms_t2S:'The end is in sight',ms_last10:'Last {n} pieces',ms_last10S:'The finish is in sight',ms_last5:'Last {n} pieces',ms_last5S:'Almost there',ms_last3:'Just {n} left',ms_last3S:'A little more!',ms_last1:'One piece left',ms_last1S:'This one finishes it',combo:'Combo ×{n}',bestCombo:'Best combo',mic:'Speak to send',micOn:'Listening. Tap again to stop',contrib:'{nm} {n}',invite:'Invite',joinLink:'Join with code',mpHC:'Invite friends',mpSubC:'Make a room for this puzzle. Share the code and friends can solve it with you.',mpHJ:'Join with a code',mpSubJ:'Enter the four-letter code your friend sent you.',rpT:'Playing together',rpCap:'Share this code with friends',copyInvite:'Copy invite link',leaveRoom:'Leave room',chatT:'Chat',cont:'In progress',magL:'Magnet mode',magS:'Pieces snap into place from a little farther away',cpFlashL:'Show a spot',cpPlaceL:'Place a piece',cpNone:'No pieces left',copied2:'Share text copied',tip2:'Move and zoom the board with two fingers',pfT:'My record',pfSince:'Puzzling since {d}',stDone:'Finished',stPieces:'Pieces placed',stPlay:'Played',stCombo:'Best combo',pfQT:'This week’s quests',pfBT:'Badges',pfCT:'Collection',pfFT:'Friends',pfFN:'No puzzles finished with friends yet. Invite someone with Play together.',pfXT:'Move your record to another device',pfXS:'Your record lives in this browser, no login. To continue elsewhere, copy the record code and paste it there.',pfExp:'Copy record code',pfImp:'Load pasted code',pfImpOk:'Records merged',pfImpBad:'Couldn’t read that code',pfExpOk:'Record code copied',q1:'Finish 3 puzzles this week',q2:'Finish 2 with friends',q3:'Place 500 pieces this week',withN:'{n} together',badgeNew:'New badge · {b}',badgesNew:'{k} new badges · {b}',dShare:'Share time',shareTx:'I finished “{nm}” ({n} pieces) in {t} on Jogak. Can you beat it? {u}',chalTx:'Try to beat your friend’s {t}',chalWin:'Faster than your friend’s {t}!',chalLose:'Just short of your friend’s {t}',lvT:'Leave the room?',lvS:'The puzzle you were on stays in your In progress list to finish on your own.',lvSH:'If the host leaves, the room closes. The puzzle stays in everyone’s In progress list.',lvYes:'Leave',cancel:'Cancel',hostChoosing:'Host is choosing',roomNoteG2:'The host’s pick shows here',hostPicksT:'The host picks the picture',tMine:'My photos',delQ:'Delete?',del:'Delete photo',delDone:'Photo deleted',lbT:'Lobby',lbCodeL:'Room code',lbStart:'Everyone’s here, start',lbWaitH:'{n} here. Friends show up here as they join',lbWaitG:'The puzzle opens when the host starts',lbChange:'Change picture',withF:'With friends',mpSubB:'Make a room and you get a code. Play puzzle after puzzle together in the same room.',mpHL:'Play with friends',mpSubL:'Open a lobby and share the code. Start together once everyone is in.',openLobby:'Open lobby',toLobby:'Use this in the lobby',rmCont:'Remove from list',rmDone:'Removed from in progress',dice:'Randomize',avT:'Tap to change',startRoom:'Start for everyone',hostPicks:'Back to the room',roomNoteH:'Your pick opens for everyone in the room',roomNoteG:'The host picks the picture',hintL:'Placement hint',hintS:'Shows where a piece fits as you bring it close (H)',hintOn:'Placement hint on',hintOff:'Placement hint off',factL:'Did you know',continueN:'Continue · {l}/{n}',restart:'Start over'}};
 const pathLang=/^\/en(\.html)?(\/|$)/.test(location.pathname)?'en':/^\/ko(\/|$)/.test(location.pathname)?'ko':null;
 let lang=pathLang||store.get('lang',(navigator.language||'ko').toLowerCase().startsWith('ko')?'ko':'en');if(!D[lang])lang='ko';
 const t=(k,v)=>String((D[lang]&&D[lang][k])??D.ko[k]??k).replace(/\{(\w+)\}/g,(m,x)=>v&&v[x]!=null?v[x]:m);
@@ -426,7 +476,7 @@ const nameOf=a=>a&&a.user?t('myPhoto'):a?(lang==='en'&&EN[a.id]?EN[a.id][0]:a.na
 const byOf=a=>a&&a.user?new Date(a.ts).toLocaleDateString(lang==='en'?'en-US':'ko-KR',{year:'numeric',month:'short',day:'numeric'}):a?(a.cat==='illu'?t('illuBy'):lang==='en'&&EN[a.id]&&EN[a.id][1]?EN[a.id][1]:a.by):'';
 const LMAP=[['#bMenu .lb','menu'],['#bMenu','menu','aria-label'],['#bPeek .lb','peek'],['#bPeek','peekT','title'],['#bPeek','peek','aria-label'],['#bGhost .lb','ghost'],['#bGhost','ghostT','title'],['#bGhost','gTitle','aria-label'],['#bTidy .lb','tidy'],['#bTidy','tidyT','title'],['#bTidy','tidy','aria-label'],['#bFit','fitT','title'],['#bFit','fit','aria-label'],['#bMus','musT','title'],['#bMus','mus','aria-label'],['#bSnd','sndT','title'],['#bSnd','snd','aria-label'],['#mSnd','snd','title'],['#mSnd','snd','aria-label'],['#mMus','mus','title'],['#mMus','mus','aria-label'],['#bTogether .lb','invite'],['#bTogether','invite','aria-label'],['#cv','table','aria-label'],
  ['.gh label','gTitle'],['#gpop','gTitle','aria-label'],['.gq [data-v="0"]','gOff'],['.gq [data-v="10"]','gLow'],['.gq [data-v="28"]','gMid'],['.gq [data-v="55"]','gHigh'],
- ['.brand h1','brand'],['.brand p','sub'],['#tabs','kinds','aria-label'],['#tabs [data-t=art]','tArt'],['#tabs [data-t=photo]','tPhoto'],['#tabs [data-t=illu]','tIllu'],['#tabs [data-t=mine]','tMine'],['#seg','count','aria-label'],['#seg [data-n="24"] span','s24'],['#seg [data-n="48"] span','s48'],['#seg [data-n="96"] span','s96'],['#seg [data-n="150"] span','s150'],['#seg [data-n="216"] span','s216'],['#contL','cont'],['#rbCopy','copyInvite'],['#rbLeave','leave'],['#mpDice','dice','aria-label'],['#mpDice','dice','title'],['#mpAv','avT','title'],['#hintL','hintL'],['#hintS','hintS'],['#segL','count'],['#factL','factL'],['#factX','close','aria-label'],['#bRestart','restart'],['#bStartL','start'],['#bJoin','together2'],['.note','note'],['#menu','menuA','aria-label'],
+ ['.brand h1','brand'],['.brand p','sub'],['#tabs','kinds','aria-label'],['#tabs [data-t=art]','tArt'],['#tabs [data-t=photo]','tPhoto'],['#tabs [data-t=illu]','tIllu'],['#tabs [data-t=mine]','tMine'],['#seg','count','aria-label'],['#seg [data-n="24"] span','s24'],['#seg [data-n="48"] span','s48'],['#seg [data-n="96"] span','s96'],['#seg [data-n="150"] span','s150'],['#seg [data-n="216"] span','s216'],['#contL','cont'],['#magL','magL'],['#magS','magS'],['#cpFlashL','cpFlashL'],['#cpPlaceL','cpPlaceL'],['#bProf','pfT','title'],['#bProf','pfT','aria-label'],['#pfQT','pfQT'],['#pfBT','pfBT'],['#pfCT','pfCT'],['#pfFT','pfFT'],['#pfXT','pfXT'],['#pfXS','pfXS'],['#pfExp','pfExp'],['#pfImp','pfImp'],['#pfX','close','aria-label'],['#dShare','dShare'],['#rbCopy','copyInvite'],['#rbLeave','leave'],['#mpDice','dice','aria-label'],['#mpDice','dice','title'],['#mpAv','avT','title'],['#hintL','hintL'],['#hintS','hintS'],['#segL','count'],['#factL','factL'],['#factX','close','aria-label'],['#bRestart','restart'],['#bStartL','start'],['#bJoin','together2'],['.note','note'],['#menu','menuA','aria-label'],
  ['#dt1','moves'],['#dt2','bestL'],['#dt3','bestCombo'],['#chMic','mic','aria-label'],['#chMic','mic','title'],['#dAgain','again'],['#dNew','newPic'],
  ['#mpNameL','mpName'],['#mpName','mpNamePh','placeholder'],['#mpOr','mpOr'],['#mpJoin','mpJoin'],['#mpFine','mpFine'],['#mpX','close','aria-label'],
  ['#chatFab','chat','aria-label'],['#chat','chat','aria-label'],['#chCopy','copyInvite'],['#chLeave','leaveRoom'],['#rpT','rpT'],['#rpCap','rpCap'],['#rpX','close','aria-label'],['#chClose','close','aria-label'],['#chIn','chatPh','placeholder'],['#chSend','send','aria-label']];
@@ -640,7 +690,8 @@ const paint=(a,w,h)=>{const cv=document.createElement('canvas');cv.width=w;cv.he
 let AC=null,sndOn=store.get('snd',true),musOn=store.get('mus',true),nb=null,B={},mus=null;
 const MF=n=>440*Math.pow(2,(n-69)/12),PENT=[62,64,66,69,71,74,76,78,81,83,86];
 const CHORDS=[[38,50,57,62,64,69],[35,47,54,59,62,66],[31,43,50,55,59,66],[33,45,52,57,61,64]];
-function audio(){if(AC){if(AC.state==='suspended'&&!document.hidden)AC.resume();return}
+let unl=null;function audio(){try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}if(!unl){try{unl=new Audio('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQQAAACAgICA');unl.loop=true;unl.volume=0.01;unl.setAttribute('playsinline','');unl.play().catch(()=>{unl=null})}catch(e){}}
+  if(AC){if(AC.state!=='running'&&!document.hidden)AC.resume();return}
   try{AC=new(window.AudioContext||window.webkitAudioContext)();const sr=AC.sampleRate;
     nb=AC.createBuffer(1,sr*.5,sr);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
     const comp=AC.createDynamicsCompressor();comp.threshold.value=-20;comp.ratio.value=3;comp.connect(AC.destination);
@@ -708,7 +759,7 @@ function build(opt){ // opt:{artId,n,seed,art,name,saved}
     const seg=(pts,end)=>{if(!pts){P.lineTo(...m(end));return}for(let k=1;k<10;k+=3)P.bezierCurveTo(...m(pts[k]),...m(pts[k+1]),...m(pts[k+2]))};
     P.moveTo(...m([c*S,r*S]));seg(r>0&&hE[r][c],[(c+1)*S,r*S]);seg(c<cols-1&&vE[r][c+1],[(c+1)*S,(r+1)*S]);seg(r<rows-1&&hE[r+1][c].slice().reverse(),[c*S,(r+1)*S]);seg(c>0&&vE[r][c].slice().reverse(),[c*S,r*S]);P.closePath();
     const p={i:r*cols+c,r,c,x:0,y:0,path:P,edge:r===0||c===0||r===rows-1||c===cols-1,locked:false,ox:0,oy:0,ot:0,od:1,fl:0};p.g={ps:[p]};pieces.push(p)}
-  G={id:opt.artId,room:!!opt.room,st:0,en:0,combo:0,lastSnap:0,maxCombo:0,pt:[],ft:[],ms:new Set(),cb:{},fresh:true,rp:[],hov:null,n:opt.n,seed:opt.seed,cols,rows,N,BW,BH,art,pieces,at,order:pieces.slice(),locked:0,moves:0,t0:0,acc:0,tEnd:0,done:false,fx:0};
+  G={id:opt.artId,room:!!opt.room,st:0,en:0,combo:0,lastSnap:0,maxCombo:0,pt:[],ft:[],ms:new Set(),cb:{},fresh:true,rp:[],hov:null,ch:{f:3,p:3},flash:null,auto:null,n:opt.n,seed:opt.seed,cols,rows,N,BW,BH,art,pieces,at,order:pieces.slice(),locked:0,moves:0,t0:0,acc:0,tEnd:0,done:false,fx:0};
   layoutTable();fit(false);
   const cap=N<=30?2.6:N<=60?2.2:N<=110?1.8:N<=170?1.5:1.3,Q=clamp(dpr*cam.s*1.7,.8,cap),sz=S+2*PAD,k=art.width/BW;G.Q=Q;
   pieces.forEach(p=>{const b=document.createElement('canvas');b.width=b.height=Math.ceil(sz*Q);const c=b.getContext('2d');c.scale(Q,Q);c.save();c.clip(p.path);
@@ -718,7 +769,7 @@ function build(opt){ // opt:{artId,n,seed,art,name,saved}
     c.lineWidth=.9;c.strokeStyle='rgba(0,0,0,.28)';c.stroke(p.path);p.bmp=b;
     const qs=.5,sh=document.createElement('canvas');sh.width=sh.height=Math.ceil((sz+2*SHM)*qs);const s2=sh.getContext('2d');s2.scale(qs,qs);s2.translate(SHM-4000,SHM);s2.shadowColor='rgba(0,0,0,1)';s2.shadowBlur=6;s2.shadowOffsetX=4000*qs;s2.fill(p.path);p.sh=sh});
   if(opt.saved){const sv=opt.saved;const gm={};sv.pos.forEach(([x,y,l,gid],i)=>{const p=pieces[i];p.x=x;p.y=y;if(l){p.locked=true;G.locked++}if(gid>=0){(gm[gid]=gm[gid]||[]).push(p)}});
-    Object.values(gm).forEach(ps=>{const g={ps};ps.forEach(p=>p.g=g)});G.order=sv.ord?sv.ord.map(i=>pieces[i]):pieces.slice();G.moves=sv.moves;G.acc=sv.el||0;G.t0=sv.el?performance.now():0}
+    Object.values(gm).forEach(ps=>{const g={ps};ps.forEach(p=>p.g=g)});G.order=sv.ord?sv.ord.map(i=>pieces[i]):pieces.slice();G.moves=sv.moves;if(sv.ch)G.ch={f:sv.ch[0]|0,p:sv.ch[1]|0};G.acc=sv.el||0;G.t0=sv.el?performance.now():0}
   else scatter();
   if(opt.saved){msList().forEach(k=>G.ms.add(k));G.fresh=false}
   peekPaint();hud();dirty=true;
@@ -767,7 +818,7 @@ function draw(now){
     if(lift){ctx.drawImage(p.bmp,x-PAD-1.5,y-PAD-3,sz,sz)}else if(hv)ctx.drawImage(p.bmp,x-PAD-.5,y-PAD-1.5,sz,sz);else ctx.drawImage(p.bmp,x-PAD,y-PAD,sz,sz)}};
   pass(false);drawHint(now);pass(true);
   for(const p of G.pieces){if(!p.fl)continue;const t=(now-p.fl)/650;if(t>=1){p.fl=0;continue}const o=cur(p,now);ctx.save();ctx.translate(p.x+o.dx-PAD,p.y+o.dy-PAD);ctx.globalAlpha=(1-t)*.9;ctx.lineWidth=2.5+t*5;ctx.strokeStyle=C.accent;ctx.stroke(p.path);ctx.restore()}
-  drawHeld();drawFx(now);
+  drawHeld();drawFx(now);drawFlash(now);
   if(G.fx){const t=(now-G.fx)/800;ctx.globalAlpha=clamp(t,0,1);ctx.drawImage(art,0,0,BW,BH);ctx.globalAlpha=1;const u=(now-G.fx-500)/1000;
     if(u>0&&u<1){ctx.save();ctx.beginPath();ctx.rect(0,0,BW,BH);ctx.clip();const x=-BW*.4+u*BW*1.8;ctx.fillStyle=lg(ctx,x-260,0,x+260,BH*.5,[[0,'rgba(255,255,255,0)'],[.5,'rgba(255,255,255,.5)'],[1,'rgba(255,255,255,0)']]);ctx.fillRect(0,0,BW,BH);ctx.restore()}}
   drawCursors();
@@ -778,20 +829,20 @@ requestAnimationFrame(loop);
 /* ---------- input ---------- */
 const ptr={pts:new Map(),drag:null,pan:null,pinch:null};
 const lp=e=>{const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
-function hit(wx,wy){for(let i=G.order.length-1;i>=0;i--){const p=G.order[i];if(p.locked||(G.room&&heldBy(p.g)))continue;const lx=wx-(p.x-PAD),ly=wy-(p.y-PAD);if(lx<0||ly<0||lx>S+2*PAD||ly>S+2*PAD)continue;if(hc.isPointInPath(p.path,lx,ly))return p}return null}
+function hit(wx,wy){for(let i=G.order.length-1;i>=0;i--){const p=G.order[i];if(p.locked||(G.room&&heldBy(p.g))||G.auto===p.g)continue;const lx=wx-(p.x-PAD),ly=wy-(p.y-PAD);if(lx<0||ly<0||lx>S+2*PAD||ly>S+2*PAD)continue;if(hc.isPointInPath(p.path,lx,ly))return p}return null}
 function startPinch(){const[a,b]=[...ptr.pts.values()];ptr.pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1,m:{x:(a.x+b.x)/2,y:(a.y+b.y)/2},s:cam.s,tx:cam.tx,ty:cam.ty};ptr.pan=null}
 cv.addEventListener('pointerdown',e=>{if(!G||G.done)return;audio();try{cv.setPointerCapture(e.pointerId)}catch(_){}const q=lp(e);ptr.pts.set(e.pointerId,q);
   if(ptr.pts.size===2&&!ptr.drag){startPinch();return}if(ptr.pts.size>1)return;
   const w=toW(q.x,q.y),p=hit(w.x,w.y);camA=null;
   if(p){const g=p.g;ptr.drag={g,id:e.pointerId,wx:w.x,wy:w.y};G.order=G.order.filter(o=>o.g!==g).concat(g.ps);if(G.room){if(RM&&RM.host&&!G.st)G.st=Date.now()}else if(!G.t0)G.t0=performance.now();G.hov=null;cv.style.cursor='grabbing';fx.pick();rmDrag();dirty=true}
-  else{ptr.pan={id:e.pointerId,x:q.x,y:q.y};G.rp.push({x:w.x,y:w.y,t0:performance.now()});animTo=Math.max(animTo,performance.now()+900);dirty=true}});
+  else{if(e.pointerType!=='touch')ptr.pan={id:e.pointerId,x:q.x,y:q.y};else if(!store.get('tip2',0)){store.set('tip2',1);toast(t('tip2'))}G.rp.push({x:w.x,y:w.y,t0:performance.now()});animTo=Math.max(animTo,performance.now()+900);dirty=true}});
 cv.addEventListener('pointermove',e=>{if(!G)return;const q=lp(e);if(RM&&G.room){const w=toW(q.x,q.y);pub({cur:[Math.round(w.x),Math.round(w.y)]})}if(ptr.pts.has(e.pointerId))ptr.pts.set(e.pointerId,q);
   if(ptr.pinch&&ptr.pts.size===2){const[a,b]=[...ptr.pts.values()],P=ptr.pinch,d=Math.hypot(a.x-b.x,a.y-b.y),m={x:(a.x+b.x)/2,y:(a.y+b.y)/2},ns=clamp(P.s*d/P.d,G.fitS*.6,G.fitS*4),wx=(P.m.x-P.tx)/P.s,wy=(P.m.y-P.ty)/P.s;cam.s=ns;cam.tx=m.x-wx*ns;cam.ty=m.y-wy*ns;dirty=true;return}
   const D=ptr.drag;if(D&&D.id===e.pointerId){const w=toW(q.x,q.y),dx=w.x-D.wx,dy=w.y-D.wy;D.wx=w.x;D.wy=w.y;D.g.ps.forEach(p=>{p.x+=dx;p.y+=dy});ptr.hint=findHint(D.g);animTo=Math.max(animTo,performance.now()+300);rmDrag();dirty=true;return}
   const Pn=ptr.pan;if(Pn&&Pn.id===e.pointerId){cam.tx+=q.x-Pn.x;cam.ty+=q.y-Pn.y;Pn.x=q.x;Pn.y=q.y;dirty=true;cv.style.cursor='move';return}
   if(e.pointerType==='mouse'&&!ptr.pts.size&&!G.done){const w=toW(q.x,q.y),h=hit(w.x,w.y);cv.style.cursor=h?'grab':'default';const hg=h?h.g:null;if(hg!==G.hov){G.hov=hg;dirty=true}}});
 function up(e){if(!G)return;ptr.pts.delete(e.pointerId);if(ptr.pts.size<2)ptr.pinch=null;
-  if(ptr.drag&&ptr.drag.id===e.pointerId){const g=ptr.drag.g,a=g.ps[0],ax=Math.round(a.x),ay=Math.round(a.y);ptr.drag=null;ptr.hint=null;drop(g);if(RM&&G.room){if(RM.host){pub({drag:null});pubBoard()}else pub({drag:null,d:{s:++RM.seq,i:a.i,x:ax,y:ay}})}cv.style.cursor='grab'}
+  if(ptr.drag&&ptr.drag.id===e.pointerId){const g=ptr.drag.g,a=g.ps[0];ptr.drag=null;ptr.hint=null;drop(g);roomDrop(a);cv.style.cursor='grab'}
   if(ptr.pan&&ptr.pan.id===e.pointerId){ptr.pan=null;cv.style.cursor='default'}dirty=true}
 cv.addEventListener('pointerup',up);cv.addEventListener('pointerleave',e=>{if(RM&&e.pointerType==='mouse')pub({cur:null})});cv.addEventListener('pointercancel',up);
 cv.addEventListener('wheel',e=>{if(!G)return;e.preventDefault();const q=lp(e);
@@ -801,7 +852,7 @@ cv.addEventListener('wheel',e=>{if(!G)return;e.preventDefault();const q=lp(e);
 /* ---------- snapping ---------- */
 function shift(g,dx,dy,now){g.ps.forEach(p=>{const o=cur(p,now);p.x+=dx;p.y+=dy;p.ox=o.dx-dx;p.oy=o.dy-dy;p.ot=now;p.od=150});animTo=Math.max(animTo,now+160)}
 function merge(a,b){const[big,sm]=a.ps.length>=b.ps.length?[a,b]:[b,a];sm.ps.forEach(p=>{p.g=big;big.ps.push(p)});G.order=G.order.filter(p=>p.g!==big).concat(big.ps);return big}
-function drop(g,remote,who){const now=performance.now(),thr=remote?S*.22:Math.max(S*.2,16/cam.s);let joined=false,locked=false;G.moves++;const prevL=G.locked;
+function drop(g,remote,who){const now=performance.now(),thr=remote?S*.22:Math.max(S*.2,16/cam.s)*(magOn?2.4:1);let joined=false,locked=false;G.moves++;const prevL=G.locked;
   for(let it=0;it<4&&!locked;it++){let best=null;
     for(const p of g.ps)for(const[dr,dc]of DIRS){const q=G.at(p.r+dr,p.c+dc);if(!q||q.g===g)continue;const dx=q.x-dc*S-p.x,dy=q.y-dr*S-p.y,d=Math.hypot(dx,dy);if(d<thr&&(!best||d<best.d))best={d,dx,dy,q}}
     if(!best)for(const p of g.ps){const dx=p.c*S-p.x,dy=p.r*S-p.y,d=Math.hypot(dx,dy);if(d<thr&&(!best||d<best.d))best={d,dx,dy,board:1}}
@@ -812,25 +863,28 @@ function drop(g,remote,who){const now=performance.now(),thr=remote?S*.22:Math.ma
     let dx=0,dy=0;if(mx<T.x)dx=T.x-mx;else if(Mx>T.x+T.w)dx=T.x+T.w-Mx;if(my<T.y)dy=T.y-my;else if(My>T.y+T.h)dy=T.y+T.h-My;if(dx||dy)shift(g,dx,dy,now);fx.drop()}
   animTo=Math.max(animTo,now+680);
   if(locked){fx.lock();buzz(14)}else if(joined){fx.join();buzz(8)}
+  if(!remote&&G.locked>prevL){prof.pieces+=G.locked-prevL;weekAdd('p',G.locked-prevL);saveProf()}
   if(G.room&&RM&&RM.host&&G.locked>prevL){const nm=String(who||myName).slice(0,16);G.cb[nm]=(G.cb[nm]||0)+G.locked-prevL}
   {const xs=g.ps.map(p=>p.x),ys=g.ps.map(p=>p.y);progressFx(now,{me:!remote,lock:locked,join:joined,c:{x:(Math.min(...xs)+Math.max(...xs))/2+S/2,y:Math.min(...ys)}})}
-  hud();if(G.locked===G.N)finish(now);else save()}
+  hud();if(G.locked===G.N){if(!(G.room&&RM&&!RM.host))finish(now)}else save()}
 function finish(now){if(G.done)return;G.done=true;G.tEnd=now;if(G.room&&!G.en)G.en=Date.now();G.fx=now+120;animTo=now+1800;ptr.drag=null;cv.style.cursor='default';
   setTimeout(fx.done,150);fit(true,{x:-S*.3,y:-S*.3,w:G.BW+S*.6,h:G.BH+S*.6});
   const ms=elapsed(),key=`best:${G.id}:${G.N}`,prev=store.get(key,0),isNew=!G.room&&(!prev||ms<prev);if(isNew)store.set(key,ms);dropSave(G.id);doneSet.add(G.id);store.set('done',[...doneSet]);
-  G.res={ms,isNew,prev};fillDone();if(G.room&&RM&&RM.host)pubBoard();setTimeout(()=>$('#done').classList.add('on'),1700);hud()}
+  G.res={ms,isNew,prev};G.newBadges=recordFinish(ms);fillDone();if(G.room&&RM&&RM.host)pubBoard();setTimeout(()=>$('#done').classList.add('on'),1700);hud()}
 function fillDone(){const r=G.res||{ms:elapsed()},a=find(G.id);$('#dH').textContent=t(G.room?'dHroom':'dH');$('#dSub').textContent=`${nameOf(a)}${byOf(a)?' · '+byOf(a):''} · ${t('pieces',{n:G.N})}`;
   $('#dTm').textContent=fmt(r.ms);if(r.isNew&&r.prev){const b=document.createElement('span');b.className='nw';b.textContent=t('newBest');$('#dTm').append(b)}$('#dMv').textContent=t('mvN',{n:G.moves});
   $('#dCombo').textContent=G.maxCombo>=2?'×'+G.maxCombo:'—';
+  {const c=chal&&chal.id===G.id&&chal.n===G.n?chal:null,el=$('#dChal');el.hidden=!c;if(c)el.textContent=t(r.ms<=c.ms?'chalWin':'chalLose',{t:fmt(c.ms)});const nb=G.newBadges||[],bl=$('#dBadge');bl.hidden=!nb.length;if(nb.length)bl.textContent='🏅 '+t(nb.length>1?'badgesNew':'badgeNew',{k:nb.length,b:nb.map(bName).join(', ')});$('#dShare').hidden=isU(G.id)}
   if(G.room&&RM){$('#dt2').textContent=t('players');const cb={...G.cb},cbE={};RM.peers.filter(p=>p.kind==='viewer').forEach(p=>{const n=p.isMe&&p.sameTab?myName:pname(p);if(!(n in cb))cb[n]=0;cbE[n]=p.isMe&&p.sameTab?me.em:pem(p)});$('#dBest').textContent=Object.entries(cb).sort((a,b)=>b[1]-a[1]).map(([n,v],i)=>(i===0&&v>0?'★ ':'')+t('contrib',{nm:(cbE[n]?cbE[n]+' ':'')+n,n:v})).join(' · ')}else{$('#dt2').textContent=t('bestL');$('#dBest').textContent=G.room?t('roomRec'):fmt(r.isNew?r.ms:r.prev)}}
 
 /* ---------- hud, peek, toast, save ---------- */
 const elapsed=()=>!G?0:G.room?(G.st?(G.en||Date.now())-G.st:0):(G.t0?(G.done?G.tEnd:performance.now())-G.t0:0)+G.acc;
-function hud(){if(!G)return;$('#pc').textContent=G.locked;$('#pn').textContent='/ '+G.N;$('#pb').style.width=(G.locked/G.N*100)+'%';$('#ttl').textContent='';const tn=document.createElement('span');tn.textContent=nameOf(find(G.id));const sm=document.createElement('small');sm.textContent=t('pieces',{n:G.N});$('#ttl').append(tn,sm);$('#clock').textContent=fmt(elapsed())}
+function roomDrop(a){if(!(RM&&G&&G.room))return;if(RM.host){pub({drag:null});pubBoard()}else pub({drag:null,d:{s:++RM.seq,i:a.i,x:Math.round(a.x),y:Math.round(a.y)}})}
+function hud(){$('#chn').hidden=!G||G.done;if(G){$('#cpFlashN').textContent=G.ch.f;$('#cpPlaceN').textContent=G.ch.p;$('#cpFlash').disabled=!G.ch.f;$('#cpPlace').disabled=!G.ch.p}if(!G)return;$('#pc').textContent=G.locked;$('#pn').textContent='/ '+G.N;$('#pb').style.width=(G.locked/G.N*100)+'%';$('#ttl').textContent='';const tn=document.createElement('span');tn.textContent=nameOf(find(G.id));const sm=document.createElement('small');sm.textContent=t('pieces',{n:G.N});$('#ttl').append(tn,sm);$('#clock').textContent=fmt(elapsed())}
 setInterval(()=>{if(G&&(G.t0||G.st)&&!G.done)$('#clock').textContent=fmt(elapsed())},500);
 function peekPaint(){const k=$('#pkc');k.width=480;k.height=Math.round(480*G.BH/G.BW);k.getContext('2d').drawImage(G.art,0,0,k.width,k.height)}
 let tt=0;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2400)}
-function snap(){if(!G||G.done)return null;const gi=new Map();let n=0;return{art:G.id,n:G.n,seed:G.seed,moves:G.moves,el:Math.round(elapsed()),ord:G.order.map(p=>p.i),pos:G.pieces.map(p=>{let id=-1;if(p.g.ps.length>1){if(!gi.has(p.g))gi.set(p.g,n++);id=gi.get(p.g)}return[Math.round(p.x*10)/10,Math.round(p.y*10)/10,p.locked?1:0,id]})}}
+function snap(){if(!G||G.done)return null;const gi=new Map();let n=0;return{ch:[G.ch.f,G.ch.p],art:G.id,n:G.n,seed:G.seed,moves:G.moves,el:Math.round(elapsed()),ord:G.order.map(p=>p.i),pos:G.pieces.map(p=>{let id=-1;if(p.g.ps.length>1){if(!gi.has(p.g))gi.set(p.g,n++);id=gi.get(p.g)}return[Math.round(p.x*10)/10,Math.round(p.y*10)/10,p.locked?1:0,id]})}}
 let saves=(()=>{let o=store.get('saves',null);if(!o||typeof o!=='object'){o={};const old=store.get('save',null);if(old&&old.art)o[old.art]={...old,ts:Date.now()}}store.del('save');return o})();
 let doneSet=new Set(store.get('done',[]));
 function putSave(){const s=snap();if(!s)return;s.ts=Date.now();s.lk=G.locked;saves[s.art]=s;Object.keys(saves).sort((a,b)=>saves[b].ts-saves[a].ts).slice(12).forEach(k=>delete saves[k]);store.set('saves',saves)}
@@ -893,13 +947,13 @@ function renderPics(){document.querySelectorAll('#tabs button').forEach(b=>setP(
 const liveG=id=>!!(G&&!G.done&&!G.room&&G.id===id);
 const prog=id=>{if(liveG(id))return{l:G.locked,n:G.N,nn:G.n};const v=saves[id];return v?{l:v.lk??v.pos.filter(q=>q[2]).length,n:v.pos.length,nn:v.n}:null};
 const CK='<i class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>';
-function mark(id){const pr=prog(id);if(pr)return`<i class="pb" style="--p:${Math.round(pr.l/pr.n*100)}%"></i>`;return doneSet.has(id)?CK:''}
+function mark(id){const pr=prog(id);return(pr?`<i class="pb" style="--p:${Math.round(pr.l/pr.n*100)}%"></i>`:'')+(doneSet.has(id)?CK:'')}
 function renderCont(){const ids=Object.keys(saves).filter(k=>find(k)).sort((a,b)=>saves[b].ts-saves[a].ts);if(liveG(G&&G.id)&&!ids.includes(G.id))ids.unshift(G.id);
   $('#contW').hidden=!ids.length;$('#cont').innerHTML=ids.map(id=>{const a=find(id),pr=prog(id);return`<div class="ctw"><button class="ct" data-id="${id}" title="${esc(nameOf(a))}" aria-label="${esc(nameOf(a))} ${pr.l}/${pr.n}">${a.fn?'<canvas width="480" height="320"></canvas>':`<img src="${thumbSrc(a)}" alt="" decoding="async">`}<i class="pb" style="--p:${Math.round(pr.l/pr.n*100)}%"></i></button><button class="ctx" data-x="${id}" aria-label="${esc(t('rmCont'))}" title="${esc(t('rmCont'))}"><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg></button></div>`}).join('');
   ids.forEach(id=>{const a=find(id);if(a.fn){thumbs[id]=thumbs[id]||paint(a,480,320);$(`.ct[data-id="${id}"] canvas`).getContext('2d').drawImage(thumbs[id],0,0)}})}
 function bests(){document.querySelectorAll('#seg button').forEach(b=>setP(b,+b.dataset.n===sel.n));const pr=prog(sel.art),cont=pr&&pr.nn===sel.n;
   const inR=typeof RM!=='undefined'&&RM;if(!busy){$('#bStartL').textContent=inR?t(RM.host?'startRoom':(G&&G.room?'hostPicks':'hostChoosing')):cont?t('continueN',{l:pr.l,n:pr.n}):t('start');bS.disabled=!!(inR&&!RM.host&&!(G&&G.room))}
-  $('#bRestart').hidden=!cont||!!inR;$('#roomNote').hidden=!inR;if(inR)$('#roomNote').textContent=t(RM.host?'roomNoteH':'roomNoteG2');menu.classList.toggle('guest',!!(inR&&!RM.host));renderCont()}
+  $('#bRestart').hidden=!cont||!!inR;const ch2=!inR&&chal&&chal.id===sel.art&&chal.n===sel.n;$('#roomNote').hidden=!inR&&!ch2;if(inR)$('#roomNote').textContent=t(RM.host?'roomNoteH':'roomNoteG2');else if(ch2)$('#roomNote').textContent='🏁 '+t('chalTx',{t:fmt(chal.ms)});menu.classList.toggle('guest',!!(inR&&!RM.host));renderCont()}
 function pubPick(){if(RM&&RM.host&&!isU(sel.art)){RM.lb={a:sel.art,n:sel.n};pub({lb:RM.lb})}}
 function choose(id){sel.art=id;{const pr=prog(id);if(pr&&[24,48,96,150,216].includes(pr.nn))sel.n=pr.nn}store.set('art',id);{const a=find(id);if(a&&!a.fn&&!a.user)loadImg(id).catch(()=>{})}document.querySelectorAll('.pic').forEach(p=>setP(p,p.dataset.id===id));bests();pubPick()}
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;store.set('tab',tab);fx.ui();renderPics()};
@@ -927,7 +981,7 @@ async function newGame(room){let a=find(sel.art)||IMGS[0];if(room&&a.user)a=IMGS
   ptr.drag=null;$('#peek').classList.remove('on');setP($('#bPeek'),false);$('#done').classList.remove('on');
   build({artId:a.id,n:sel.n,seed:Math.floor(Math.random()*1e9),art,grid,room});if(!room)putSave();closeMenu()}
 const startNew=()=>withBusy(async()=>{audio();if(RM&&!RM.host){toast(t('hostOnly'));return}if(RM&&isU(sel.art)){toast(t('noCustomRoom'));return}
-  await newGame(!!RM);if(RM){pubBoard();sys(t('newPuzzleHost'))}setTimeout(()=>toast(t('hint')),400)});
+  await newGame(!!RM);if(RM){pubBoard();sys(t('newPuzzleHost'))}setTimeout(()=>toast(t(matchMedia('(pointer:coarse)').matches?'hintT':'hint')),400)});
 async function restore(s){const a=find(s.art);if(!a)return false;const{grid,art}=await getArt(a,s.n);if(s.pos.length!==grid.cols*grid.rows)return false;
   build({artId:a.id,n:s.n,seed:s.seed,art,grid,saved:s});G.t0=0;closeMenu();return true}
 function startOrContinue(){if(RM&&!RM.host){if(G&&G.room)closeMenu();else toast(t('hostPicksT'));return}const pr=prog(sel.art);if(!RM&&pr&&pr.nn===sel.n){audio();if(liveG(sel.art)){if(G.acc)G.t0=performance.now();closeMenu();return}withBusy(()=>restore(saves[sel.art]));return}startNew()}
@@ -943,9 +997,13 @@ const PBG=['#d6ebff','#ffd9e5','#c9f2e9','#e4dcff','#ffecc2','#ffdcd2','#c8f0f7'
 const bgOf=c=>PBG[PCOL.indexOf(c)]||'#e8e8ee';
 const hcol=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return PCOL[Math.abs(h)%PCOL.length]};
 const EMO=['🦦','🐋','🦊','🦉','🐼','🐧','🐱','🐿️','🐰','🐨','🐢','🦔','🐝','🦋','🐙','🦭','🐳','🦩','🐸','🦥'];
-const NICK={ko:[['고요한','느긋한','반짝이는','다정한','졸린','용감한','수줍은','신난','포근한','엉뚱한','조용한','말랑한'],['수달','고래','여우','부엉이','판다','펭귄','고양이','다람쥐','토끼','코알라','거북이','고슴도치']],en:[['Calm','Sleepy','Sparkly','Brave','Shy','Cozy','Curious','Gentle','Lucky','Merry','Quiet','Fuzzy'],['Otter','Whale','Fox','Owl','Panda','Penguin','Cat','Squirrel','Rabbit','Koala','Turtle','Hedgehog']]};
+const ANI={ko:['수달','혹등고래','여우','부엉이','판다','펭귄','고양이','다람쥐','토끼','코알라','거북이','고슴도치','꿀벌','나비','문어','물범','고래','플라밍고','개구리','나무늘보'],en:['Otter','Humpback','Fox','Owl','Panda','Penguin','Cat','Squirrel','Bunny','Koala','Turtle','Hedgehog','Bee','Butterfly','Octopus','Seal','Whale','Flamingo','Frog','Sloth']};
+const ADJ={ko:['고요한','느긋한','반짝이는','다정한','졸린','용감한','수줍은','신난','포근한','엉뚱한','조용한','말랑한'],en:['Calm','Sleepy','Sparkly','Brave','Shy','Cozy','Curious','Gentle','Lucky','Merry','Quiet','Fuzzy']};
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const randNick=()=>{const L=NICK[lang]||NICK.ko;return lang==='en'?pick(L[0])+' '+pick(L[1]):pick(L[0])+' '+pick(L[1])};
+const aniOf=em=>{const k=EMO.indexOf(em);return (ANI[lang]||ANI.ko)[k<0?0:k]};
+const randNick=em=>pick(ADJ[lang]||ADJ.ko)+' '+aniOf(em||me.em);
+const isAuto=v=>!v||[...ANI.ko,...ANI.en].some(a=>v.endsWith(' '+a));
+const swapAni=(v,em)=>{const w=v.split(' ');w[w.length-1]=aniOf(em);return w.join(' ')};
 let me=store.get('me',null);if(!me||!EMO.includes(me.em))me={em:pick(EMO),col:null,nm:store.get('nick','')};
 const pem=p=>{const e=p.presence&&p.presence.em;return EMO.includes(e)?e:'🙂'};
 const pname=p=>{const n=p.presence&&p.presence.nm;return typeof n==='string'&&n.trim()?n.trim().slice(0,16):t('guest')};
@@ -1026,7 +1084,7 @@ function renderRoster(){renderRbar();if(RM)renderVoice();const on=!!RM;$('#roste
 $('#chatFab').onclick=()=>{fx.ui();toggleChat()};$('#chClose').onclick=()=>toggleChat(false);$('#roster').onclick=()=>{fx.ui();toggleRpop()};
 $('#chForm').onsubmit=e=>{e.preventDefault();sendChat($('#chIn').value);$('#chIn').value=''};
 async function copyText(tx){try{await navigator.clipboard.writeText(tx);return true}catch(e){try{const ta=document.createElement('textarea');ta.value=tx;ta.style.cssText='position:fixed;opacity:0';document.body.append(ta);ta.select();const ok=document.execCommand('copy');ta.remove();return ok}catch(e2){return false}}}
-function copied(btn,ok,tx){if(!btn)return;const old=btn.dataset.l||btn.textContent;btn.dataset.l=old;btn.classList.add('ok');btn.textContent=ok?'✓ '+t('copiedShort'):tx;clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.textContent=t('copyInvite');btn.classList.remove('ok')},ok?1800:6000)}
+function copied(btn,ok,tx,lk='copyInvite'){if(!btn)return;const old=btn.dataset.l||btn.textContent;btn.dataset.l=old;btn.classList.add('ok');btn.textContent=ok?'✓ '+t('copiedShort'):tx;clearTimeout(btn._t);btn._t=setTimeout(()=>{btn.textContent=t(lk);btn.classList.remove('ok')},ok?1800:6000)}
 async function copyInvite(btn){if(!RM)return;const tx=location.origin+location.pathname+'#r-'+RM.code.toLowerCase(),ok=await copyText(tx);copied(btn,ok,tx);toast(ok?t('copied'):t('codeIs',{code:RM.code}));if(ok)fx.ui()}
 $('#chCopy').onclick=e=>copyInvite(e.currentTarget);
 function askLeave(){toggleRpop(false);$('#cfT').textContent=t('lvT');$('#cfS').textContent=t(RM&&RM.host&&RM.peers.length>1?'lvSH':'lvS');$('#cfNo').textContent=t('cancel');$('#cfYes').textContent=t('lvYes');$('#cfm').classList.add('on');setTimeout(()=>$('#cfNo').focus(),50)}
@@ -1037,9 +1095,9 @@ $('#chLeave').onclick=askLeave;
 const mpd=$('#mpd');
 function mpMsg(m){$('#mpMsg').textContent=m||''}
 function mpRefresh(){const can=!!roomNS,J=mpFrom==='join',B=mpFrom==='both';$('#mpH').textContent=t(J?'mpHJ':B?'mpH':'mpHC');$('#mpSub').textContent=t(J?'mpSubJ':B?'mpSubB':'mpSubC');$('#mpCreate').hidden=J;$('#mpOrW').hidden=!B;$('#mpJoinW').hidden=!(J||B);$('#mpCreate').textContent=t('create');$('#mpCreate').disabled=$('#mpJoin').disabled=!can;mpPrimary();if(mpd.classList.contains('on'))mpMsg(can?'':t(roomNS===null?'noRoomCap':'connecting'))}
-function paintAv(){const a=$('#mpAv');a.textContent=me.em;if(!PCOL.includes(me.col))me.col=pick(PCOL);a.style.background=bgOf(me.col);const w=$('#mpCols');if(!w.children.length){w.innerHTML=PCOL.map((c,i)=>`<button type="button" data-c="${c}" style="background:${PBG[i]};--c:${c}" aria-label="${c}"></button>`).join('');w.onclick=e=>{const b=e.target.closest('button');if(!b)return;me.col=b.dataset.c;paintAv();fx.ui()}}w.querySelectorAll('button').forEach(b=>setP(b,b.dataset.c===me.col))}
-$('#mpAv').onclick=()=>{me.em=EMO[(EMO.indexOf(me.em)+1)%EMO.length];paintAv();fx.ui()};
-$('#mpDice').onclick=()=>{me.em=pick(EMO);me.col=pick(PCOL);$('#mpName').value=randNick();paintAv();fx.ui();const d=$('#mpDice');d.classList.remove('spin');void d.offsetWidth;d.classList.add('spin')};
+function paintAv(){try{paintProfBtn()}catch(e){}const a=$('#mpAv');a.textContent=me.em;if(!PCOL.includes(me.col))me.col=pick(PCOL);a.style.background=bgOf(me.col);const w=$('#mpCols');if(!w.children.length){w.innerHTML=PCOL.map((c,i)=>`<button type="button" data-c="${c}" style="background:${PBG[i]};--c:${c}" aria-label="${c}"></button>`).join('');w.onclick=e=>{const b=e.target.closest('button');if(!b)return;me.col=b.dataset.c;paintAv();fx.ui()}}w.querySelectorAll('button').forEach(b=>setP(b,b.dataset.c===me.col))}
+$('#mpAv').onclick=()=>{me.em=EMO[(EMO.indexOf(me.em)+1)%EMO.length];const n=$('#mpName');if(isAuto(n.value.trim()))n.value=n.value.trim()?swapAni(n.value.trim(),me.em):randNick(me.em);paintAv();fx.ui()};
+$('#mpDice').onclick=()=>{me.em=pick(EMO);me.col=pick(PCOL);$('#mpName').value=randNick(me.em);paintAv();fx.ui();const d=$('#mpDice');d.classList.remove('spin');void d.offsetWidth;d.classList.add('spin')};
 function openMp(code,from){mpFrom=from||'join';mpd.classList.add('on');if(!myName)myName=me.nm||'';$('#mpName').value=myName||randNick();paintAv();$('#mpCode').value=code||'';mpMsg('');mpRefresh();setTimeout(()=>(myName?(code?$('#mpJoin'):$('#mpCreate')):$('#mpName')).focus(),50)}
 function closeMp(){mpd.classList.remove('on')}
 $('#mpCreate').onclick=()=>enterRoom(newCode(),true);$('#mpJoin').onclick=()=>enterRoom($('#mpCode').value,false);
@@ -1187,10 +1245,74 @@ function initDict(){try{if(!(window.claude&&typeof window.claude.use==='function
   dict.onState(({state})=>{dictOn=state==='listening';$('#chMic').classList.toggle('on',dictOn);$('#chMic').title=t(dictOn?'micOn':'mic');if(!dictOn)$('#chIn').placeholder=t('chatPh');else $('#chIn').placeholder=t('micOn')})},()=>{})}catch(e){}}
 $('#chMic').onclick=()=>{if(!dict)return;if(dictOn){dict.stop().catch(()=>{});return}dictBase=$('#chIn').value?$('#chIn').value+' ':'';const pr=dict.start();if(pr&&pr.catch)pr.catch(e=>{if(e&&e.code==='not_granted')$('#chMic').hidden=true})};
 
+/* ---------- chances ---------- */
+const looseP=()=>G?G.pieces.filter(p=>!p.locked&&!(G.room&&heldBy(p.g))&&G.auto!==p.g&&!(ptr.drag&&ptr.drag.g===p.g)):[];
+$('#cpFlash').onclick=()=>{if(!G||G.done||!G.ch.f)return;const L=looseP();if(!L.length){toast(t('cpNone'));return}audio();const p=L[Math.floor(Math.random()*L.length)];G.ch.f--;G.flash={i:p.i,t0:performance.now()};animTo=Math.max(animTo,performance.now()+4200);fx.ms('first');hud();save();dirty=true};
+$('#cpPlace').onclick=()=>{if(!G||G.done||!G.ch.p)return;const L=looseP().filter(p=>p.g.ps.length===1);const pool=L.length?L:looseP();if(!pool.length){toast(t('cpNone'));return}audio();
+  const p=pool[Math.floor(Math.random()*pool.length)],g=p.g,now=performance.now(),dx=p.c*S-p.x,dy=p.r*S-p.y;G.ch.p--;G.auto=g;G.order=G.order.filter(o=>o.g!==g).concat(g.ps);
+  g.ps.forEach(q=>{const o=cur(q,now);q.x+=dx;q.y+=dy;q.ox=o.dx-dx;q.oy=o.dy-dy;q.ot=now;q.od=750;q.fl=now+700});animTo=Math.max(animTo,now+1500);fx.pick();hud();
+  setTimeout(()=>{if(!G||G.auto!==g)return;G.auto=null;drop(g);roomDrop(p);dirty=true},760)};
+function drawFlash(now){const f=G&&G.flash;if(!f)return;const a=(now-f.t0)/4000;if(a>=1){G.flash=null;return}const p=G.pieces[f.i];if(!p||p.locked){G.flash=null;return}const pu=.55+.45*Math.sin(now/120),fade=a>.8?(1-a)/.2:1;
+  ctx.save();ctx.strokeStyle=ctx.fillStyle=C.accent;ctx.globalAlpha=pu*fade;ctx.lineWidth=4/cam.s+2;const o=cur(p,now);ctx.translate(p.x+o.dx-PAD,p.y+o.dy-PAD);ctx.stroke(p.path);ctx.restore();
+  ctx.save();ctx.strokeStyle=ctx.fillStyle=C.accent;ctx.translate(p.c*S-PAD,p.r*S-PAD);ctx.globalAlpha=.18*pu*fade;ctx.fill(p.path);ctx.globalAlpha=.85*pu*fade;ctx.setLineDash([8,6]);ctx.lineWidth=2.5;ctx.stroke(p.path);ctx.restore()}
+let magOn=store.get('magnet',false);$('#magCk').checked=magOn;$('#magCk').onchange=e=>{magOn=e.target.checked;store.set('magnet',magOn);fx.ui()};
+
+/* ---------- profile: records, badges, collection, friends (stored in this browser) ---------- */
+let prof=store.get('prof',null);if(!prof||typeof prof!=='object')prof={};prof={since:Date.now(),fin:[],pieces:0,play:0,maxCombo:0,friends:{},week:{},...prof};
+let chal=null;
+const saveProf=()=>store.set('prof',prof);
+const wk=()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function weekAdd(k,v){const w=wk();if(prof.week.k!==w)prof.week={k:w,f:0,r:0,p:0};prof.week[k]=(prof.week[k]||0)+v}
+const catDone=c=>ALL.filter(a=>a.cat===c&&doneSet.has(a.id)).length;
+const BADGES=[
+ {k:'first',e:'🧩',ko:['첫 완성','퍼즐 하나 완성'],en:['First finish','Finish a puzzle'],v:()=>prof.fin.length,g:1},
+ {k:'five',e:'🌱',ko:['꾸준함','퍼즐 10개 완성'],en:['Steady hands','Finish 10 puzzles'],v:()=>prof.fin.length,g:10},
+ {k:'art',e:'🖼️',ko:['명화 수집가','명화 5점 완성'],en:['Art collector','Finish 5 masterpieces'],v:()=>catDone('art'),g:5},
+ {k:'artall',e:'🏛️',ko:['미술관 하나','명화 18점 모두 완성'],en:['A whole museum','Finish all 18 masterpieces'],v:()=>catDone('art'),g:18},
+ {k:'space',e:'🔭',ko:['별 사냥꾼','우주·지구 사진 5장 완성'],en:['Stargazer','Finish 5 space photos'],v:()=>catDone('photo'),g:5},
+ {k:'illu',e:'🎨',ko:['일러스트 산책','일러스트 5장 완성'],en:['Illustration stroll','Finish 5 illustrations'],v:()=>catDone('illu'),g:5},
+ {k:'big',e:'🏔️',ko:['큰 산','216조각 완성'],en:['The big one','Finish a 216-piece puzzle'],v:()=>prof.fin.some(f=>f.n>=216)?1:0,g:1},
+ {k:'fast',e:'⚡',ko:['번개 손','24조각을 2분 안에'],en:['Lightning hands','24 pieces under 2:00'],v:()=>prof.fin.some(f=>f.n===24&&f.ms<120000)?1:0,g:1},
+ {k:'combo',e:'🔥',ko:['연속 콤보','콤보 ×10'],en:['On fire','Reach a ×10 combo'],v:()=>prof.maxCombo,g:10},
+ {k:'pieces',e:'✋',ko:['천 조각','조각 1,000개 맞추기'],en:['A thousand pieces','Place 1,000 pieces'],v:()=>prof.pieces,g:1000},
+ {k:'friends',e:'🤝',ko:['함께라서','친구와 3번 완성'],en:['Better together','Finish 3 with friends'],v:()=>prof.fin.filter(f=>f.r).length,g:3},
+ {k:'crew',e:'🎉',ko:['단골 모임','친구 3명 이상과 완성'],en:['The crew','Finish with 3+ friends'],v:()=>prof.fin.some(f=>(f.w||0)>=3)?1:0,g:1}];
+const bName=k=>{const b=BADGES.find(x=>x.k===k);return b?(b[lang]||b.ko)[0]:k};
+const earned=()=>BADGES.filter(b=>b.v()>=b.g).map(b=>b.k);
+function recordFinish(ms){const before=new Set(earned()),a=find(G.id);const fr=G.room&&RM?RM.peers.filter(p=>p.kind==='viewer'&&!p.isMe):[];
+  prof.fin.push({id:G.id,n:G.N,ms:Math.round(ms),at:Date.now(),r:G.room?1:0,w:fr.length});if(prof.fin.length>400)prof.fin=prof.fin.slice(-400);
+  prof.play+=Math.round(ms);prof.maxCombo=Math.max(prof.maxCombo,G.maxCombo||0);weekAdd('f',1);if(G.room)weekAdd('r',1);
+  fr.forEach(p=>{const nm=pname(p),k=pem(p)+nm,o=prof.friends[k]||{nm,em:pem(p),col:pcol(p),c:0};o.c++;o.at=Date.now();o.col=pcol(p);prof.friends[k]=o});saveProf();paintProfBtn();
+  return earned().filter(k=>!before.has(k))}
+function paintProfBtn(){const b=$('#bProf');b.textContent=me.em;b.style.background=bgOf(me.col||PCOL[0])}
+function renderProf(){const f=prof.fin,av=$('#pfAv');av.textContent=me.em;av.style.background=bgOf(me.col||PCOL[0]);$('#pfName').textContent=myName||me.nm||t('pfT');
+  $('#pfSince').textContent=t('pfSince',{d:new Date(prof.since).toLocaleDateString(lang==='en'?'en-US':'ko-KR',{year:'numeric',month:'short',day:'numeric'})});
+  const hm=ms=>{const m=Math.round(ms/60000);return m>=60?Math.floor(m/60)+(lang==='en'?'h ':'시간 ')+(m%60)+(lang==='en'?'m':'분'):m+(lang==='en'?'m':'분')};
+  $('#pfStats').innerHTML=[[f.length,'stDone'],[prof.pieces.toLocaleString(),'stPieces'],[hm(prof.play),'stPlay'],[prof.maxCombo>=2?'×'+prof.maxCombo:'—','stCombo']].map(([v,k])=>`<div><b>${esc(v)}</b><span>${esc(t(k))}</span></div>`).join('');
+  const w=prof.week.k===wk()?prof.week:{f:0,r:0,p:0};
+  $('#pfQ').innerHTML=[[w.f||0,3,'q1'],[w.r||0,2,'q2'],[w.p||0,500,'q3']].map(([v,g,k])=>`<div class="q${v>=g?' ok':''}"><span>${v>=g?'✓ ':''}${esc(t(k))}</span><small>${Math.min(v,g)}/${g}</small><div class="qb"><i style="width:${Math.min(100,v/g*100)}%"></i></div></div>`).join('');
+  $('#pfB').innerHTML=BADGES.map(b=>{const v=b.v(),ok=v>=b.g,L=b[lang]||b.ko;return`<div class="bd${ok?'':' lk'}" title="${esc(L[1])}"><span>${b.e}</span><b>${esc(L[0])}</b><small>${esc(L[1])}</small>${ok||b.g===1?'':`<div class="qb"><i style="width:${Math.min(100,v/b.g*100)}%"></i></div>`}</div>`}).join('');
+  $('#pfC').innerHTML=['art','photo','illu'].map(c=>{const L=ALL.filter(a=>a.cat===c);return`<div class="cl"><p>${esc(t(c==='art'?'tArt':c==='photo'?'tPhoto':'tIllu'))} <b>${L.filter(a=>doneSet.has(a.id)).length}/${L.length}</b></p><div class="cg">${L.map(a=>`<span class="${doneSet.has(a.id)?'':'no'}" title="${esc(nameOf(a))}" data-c="${a.id}">${a.fn?'<canvas width="120" height="80"></canvas>':`<img src="art/${a.id}-t.jpg" alt="" loading="lazy">`}</span>`).join('')}</div></div>`}).join('');
+  $('#pfC').querySelectorAll('canvas').forEach(c=>{const id=c.parentNode.dataset.c,a=find(id);thumbs[id]=thumbs[id]||paint(a,480,320);c.getContext('2d').drawImage(thumbs[id],0,0,120,80)});
+  const fl=Object.values(prof.friends).sort((a,b)=>b.c-a.c),F=$('#pfF');F.textContent='';
+  if(!fl.length){const p2=document.createElement('p');p2.className='fine';p2.textContent=t('pfFN');F.append(p2)}
+  fl.forEach(o=>{const c=document.createElement('span');c.className='chip';const d=document.createElement('i');d.style.background=bgOf(o.col);d.textContent=o.em;const sm=document.createElement('small');sm.textContent=t('withN',{n:o.c});c.append(d,document.createTextNode(o.nm),sm);F.append(c)})}
+$('#bProf').onclick=()=>{fx.ui();renderProf();$('#prof').classList.add('on')};$('#pfX').onclick=()=>$('#prof').classList.remove('on');
+$('#prof').addEventListener('pointerdown',e=>{if(e.target.id==='prof')$('#prof').classList.remove('on')});
+$('#pfExp').onclick=async()=>{const best={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('jogak:best:'))best[k.slice(6)]=+localStorage.getItem(k)}}catch(e){}
+  const code=btoa(unescape(encodeURIComponent(JSON.stringify({v:1,prof,done:[...doneSet],best,me}))));const ok=await copyText(code);$('#pfIn').value=code;toast(t(ok?'pfExpOk':'pfExp'))};
+$('#pfImp').onclick=()=>{try{const o=JSON.parse(decodeURIComponent(escape(atob($('#pfIn').value.trim()))));if(!o||o.v!==1)throw 0;const P=o.prof||{},seen=new Set(prof.fin.map(f=>f.at+f.id));
+  (P.fin||[]).forEach(f=>{if(f&&f.id&&!seen.has(f.at+f.id))prof.fin.push(f)});prof.fin.sort((a,b)=>a.at-b.at);prof.pieces=Math.max(prof.pieces,P.pieces|0);prof.play=Math.max(prof.play,P.play|0);prof.maxCombo=Math.max(prof.maxCombo,P.maxCombo|0);prof.since=Math.min(prof.since,P.since||prof.since);
+  Object.entries(P.friends||{}).forEach(([k,v])=>{const c=prof.friends[k];prof.friends[k]=c?{...c,c:Math.max(c.c,v.c|0)}:v});(o.done||[]).forEach(id=>doneSet.add(id));store.set('done',[...doneSet]);
+  Object.entries(o.best||{}).forEach(([k,v])=>{const c=store.get(k,0);if(v&&(!c||v<c))store.set(k,v)});saveProf();renderProf();renderPics();toast(t('pfImpOk'))}catch(e){toast(t('pfImpBad'))}};
+
+$('#dShare').onclick=async e=>{if(!G||isU(G.id))return;const b=e.currentTarget,a=find(G.id),ms=(G.res&&G.res.ms)||elapsed(),u=location.origin+location.pathname+'#p-'+G.id+'-'+G.n+'-'+Math.round(ms/1000),tx=t('shareTx',{nm:nameOf(a),n:G.n,t:fmt(ms),u});const ok=await copyText(tx);copied(b,ok,tx,'dShare');if(ok){toast(t('copied2'));fx.ui()}};
 /* ---------- boot ---------- */
 async function boot(data){resize();applyLang();initDict();renderPics();loadMine();
   roomNS=window.Peer?peerRoomNS():null;mpRefresh();
   const hm=/^#r-([a-z0-9]{4})$/i.exec(location.hash||'');if(hm)openMp(hm[1].toUpperCase(),'join');
+  const hp=/^#p-([a-z0-9]+)-(\d+)-(\d+)$/i.exec(location.hash||'');if(hp&&find(hp[1])&&!isU(hp[1])&&[24,48,96,150,216].includes(+hp[2])){chal={id:hp[1],n:+hp[2],ms:(+hp[3])*1000};sel.art=chal.id;sel.n=chal.n;tab=find(chal.id).cat;renderPics();toast(t('chalTx',{t:fmt(chal.ms)}));try{history.replaceState(null,'',location.pathname)}catch(e){}}
+  paintProfBtn();
   const s=data&&data.pos&&data;if(s&&!hm){try{if(await restore(s))return}catch(e){}}const a=find(sel.art);if(a&&!a.fn)loadImg(a.id).catch(()=>{})}
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??null);
 }
